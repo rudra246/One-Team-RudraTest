@@ -7,6 +7,8 @@
   --text-on-dark: var(--brand-white);
   --text-muted-on-dark: var(--brand-text-muted);
   --text-body: #33434F;
+  --text-secondary: #4A5A66; /* supporting copy on light surfaces (7.1:1 on white, 6.6:1 on light grey) */
+  --line-light: #E1E7EC;     /* hairlines and card borders on light surfaces */
   --line-dark: rgba(196, 208, 217, 0.16);
   --radius: 12px;
   --max: 1200px;
@@ -81,7 +83,7 @@ body.page-services {
   background: var(--brand-green); transform: scaleX(0); transition: transform .2s ease;
 }
 .site-nav ul a:hover { color: var(--brand-green); }
-.site-nav ul a:hover::after, .site-nav ul a[aria-current="page"]::after { transform: scaleX(1); }
+.site-nav ul a:hover::after, .site-nav ul a[aria-current]::after { transform: scaleX(1); }
 /* Current page: underline + heavier weight, so it is not signalled by colour alone */
 /* Current page is marked by the permanent underline (not colour alone); weight stays consistent */
 .nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
