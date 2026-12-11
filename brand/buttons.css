@@ -1,0 +1,138 @@
+/*
+ * One Team US — shared button system
+ * Requires: brand-colours.css (loaded first). Documented in brand/BUTTONS.md.
+ *
+ * Variants:  .btn--primary  .btn--secondary  .btn--tertiary  .text-link
+ * Sizes:     .btn--compact (40px)  default (48px)  .btn--large (56px)
+ * Surface:   put .surface-dark on any dark container; light is the default.
+ * States:    :hover  :active  :focus-visible  :disabled / [aria-disabled="true"]  [aria-busy="true"] (loading)
+ */
+
+:root {
+  /* Colour tokens (values from brand-colours.css; contrast-checked) */
+  --btn-primary-bg: var(--brand-green);              /* navy text 9.2:1 */
+  --btn-primary-bg-hover: #43B932;                   /* navy text 7.5:1 */
+  --btn-primary-bg-active: #38A82A;                  /* navy text 6.2:1 */
+  --btn-primary-text: var(--brand-navy);
+  --btn-tint: rgba(79, 205, 58, .10);
+  --btn-tint-strong: rgba(79, 205, 58, .18);
+  --btn-disabled-bg: #D5DDE3;
+  --btn-disabled-text: #5E6E7A;
+  --btn-disabled-border: #C3CDD5;
+
+  /* Size, type and motion tokens */
+  --btn-radius: 10px;
+  --btn-h-compact: 40px;
+  --btn-h-default: 48px;
+  --btn-h-large: 56px;
+  --btn-pad-compact: 16px;
+  --btn-pad-default: 22px;
+  --btn-pad-large: 28px;
+  --btn-gap: 8px;
+  --btn-icon: 18px;
+  --btn-duration: 200ms;
+  --btn-ease: ease;
+}
+
+/* Surface-aware tokens: light is the default */
+:root, .surface-light {
+  --btn-secondary-text: var(--brand-navy);
+  --btn-secondary-border: #2E9A20;        /* brand green is only 1.9:1 on light grey; this is 3.4:1 */
+  --btn-secondary-border-hover: var(--brand-forest);
+  --btn-tertiary-text: var(--brand-navy);
+  --text-link-color: var(--brand-forest);
+  --text-link-hover: #025A04;
+  --focus-ring: var(--brand-forest);      /* 6.1:1 on white */
+}
+.surface-dark {
+  --btn-secondary-text: var(--brand-white);
+  --btn-secondary-border: rgba(79, 205, 58, .7);
+  --btn-secondary-border-hover: var(--brand-green);
+  --btn-tertiary-text: var(--brand-white);
+  --text-link-color: var(--brand-green);
+  --text-link-hover: #7BDC6B;
+  --focus-ring: var(--brand-green);       /* 9.2:1 on navy */
+}
+
+/* ---------- Base ---------- */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--btn-gap);
+  min-height: var(--btn-h-default); padding: 0 var(--btn-pad-default);
+  border: 1.5px solid transparent; border-radius: var(--btn-radius);
+  font-family: inherit; font-size: .9375rem; font-weight: 600; line-height: 1.2;
+  text-align: center; text-decoration: none; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--btn-duration) var(--btn-ease),
+    border-color var(--btn-duration) var(--btn-ease),
+    color var(--btn-duration) var(--btn-ease),
+    transform var(--btn-duration) var(--btn-ease);
+}
+.btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.btn svg { width: var(--btn-icon); height: var(--btn-icon); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sizes */
+.btn--compact { min-height: var(--btn-h-compact); padding: 0 var(--btn-pad-compact); font-size: .90625rem; }
+.btn--large   { min-height: var(--btn-h-large);   padding: 0 var(--btn-pad-large);   font-size: 1.0625rem; }
+.btn--block   { width: 100%; }
+
+/* ---------- Primary ---------- */
+.btn--primary { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-text); }
+.btn--primary:hover { background: var(--btn-primary-bg-hover); border-color: var(--btn-primary-bg-hover); transform: translateY(-1px); }
+.btn--primary:active { background: var(--btn-primary-bg-active); border-color: var(--btn-primary-bg-active); transform: none; }
+
+/* ---------- Secondary ---------- */
+.btn--secondary { background: transparent; border-color: var(--btn-secondary-border); color: var(--btn-secondary-text); font-weight: 500; }
+.btn--secondary:hover { background: var(--btn-tint); border-color: var(--btn-secondary-border-hover); }
+.btn--secondary:active { background: var(--btn-tint-strong); }
+
+/* ---------- Tertiary ---------- */
+.btn--tertiary { background: transparent; border-color: transparent; color: var(--btn-tertiary-text); font-weight: 500; }
+.btn--tertiary:hover { background: var(--btn-tint); }
+.btn--tertiary:active { background: var(--btn-tint-strong); }
+
+/* ---------- Arrow nudge (primary / secondary / text links) ---------- */
+.btn .btn-arrow, .text-link .btn-arrow { transition: transform var(--btn-duration) var(--btn-ease); }
+.btn:hover .btn-arrow, .text-link:hover .btn-arrow { transform: translateX(3px); }
+
+/* ---------- Disabled ---------- */
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--btn-disabled-bg); border-color: var(--btn-disabled-border); color: var(--btn-disabled-text);
+  cursor: not-allowed; transform: none; pointer-events: none;
+}
+.btn--secondary:disabled, .btn--secondary[aria-disabled="true"],
+.btn--tertiary:disabled, .btn--tertiary[aria-disabled="true"] { background: transparent; }
+
+/* ---------- Loading: keeps its size, hides the label, shows a spinner ---------- */
+.btn[aria-busy="true"] { color: transparent; pointer-events: none; transform: none; }
+.btn[aria-busy="true"]::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--btn-primary-text); border-right-color: transparent;
+  animation: btn-spin .7s linear infinite;
+}
+.btn--secondary[aria-busy="true"]::after, .btn--tertiary[aria-busy="true"]::after { border-color: var(--btn-secondary-text); border-right-color: transparent; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Text link (navigation, not a button) ---------- */
+.text-link {
+  font-weight: 600; text-decoration: none; color: var(--text-link-color);
+  border-radius: 4px;
+  transition: color var(--btn-duration) var(--btn-ease);
+}
+.text-link:hover { color: var(--text-link-hover); }
+.text-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* ---------- Pairs and mobile ---------- */
+.btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 599px) {
+  .btn-group--stack-mobile { flex-direction: column; align-items: stretch; }
+  .btn-group--stack-mobile .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .text-link, .btn .btn-arrow, .text-link .btn-arrow { transition: none; }
+  .btn:hover, .btn:hover .btn-arrow, .text-link:hover .btn-arrow { transform: none; }
+  .btn[aria-busy="true"]::after { animation-duration: 2s; }
+}
