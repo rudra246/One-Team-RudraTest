@@ -134,7 +134,7 @@ body.page-services {
   position: relative; overflow: hidden;
   background: var(--surface-dark);
   color: var(--text-muted-on-dark);
-  padding: clamp(64px, 10vw, 128px) 0;
+  padding: clamp(32px, 4vw, 56px) 0 clamp(64px, 10vw, 128px); /* top: breadcrumb sits close to the header */
 }
 /* Ambient atmosphere: two soft radial layers drift slowly on transform only.
    They stay over the right-hand negative space so the text side remains dark. */
@@ -163,10 +163,19 @@ body.page-services {
   to   { transform: translate3d(-14%, -10%, 0) scale(.94); }
 }
 .hero-inner { position: relative; z-index: 1; max-width: var(--max); }
-.eyebrow {
-  margin: 0 0 20px; font-size: .8125rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--brand-green);
+
+/* Breadcrumb: the same trail at the top of every page hero (Home / Section / Page) */
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; font-size: .875rem; line-height: 1.5; }
+.breadcrumb li { display: inline-flex; align-items: center; gap: 8px; }
+.breadcrumb [aria-current] { padding: 2px 0; }
+.breadcrumb li + li::before { content: "/"; color: rgba(196, 208, 217, .55); }
+.breadcrumb a {
+  display: inline-block; padding: 2px 0;
+  color: var(--text-muted-on-dark); text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 4px; transition: color .15s ease, text-decoration-color .15s ease;
 }
+.breadcrumb a:hover { color: var(--text-on-dark); text-decoration-color: var(--brand-green); }
+.breadcrumb [aria-current] { color: var(--text-on-dark); }
 .hero h1 {
   color: var(--text-on-dark);
   font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.08;
