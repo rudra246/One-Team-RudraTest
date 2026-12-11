@@ -376,12 +376,13 @@ address { font-style: normal; display: grid; gap: 12px; justify-items: start; }
 .newsletter input {
   width: 100%; height: 48px; padding: 0 12px 0 40px;
   font: inherit; font-size: .90625rem; line-height: 1.4;
-  border-radius: 10px; border: 1px solid rgba(70, 98, 109, .9);
+  /* Lighter step of Steel Blue-Grey: #46626D only reaches 1.9:1, below the 3:1 WCAG asks for input boundaries */
+  border-radius: 10px; border: 1px solid #6F8B96;
   background: var(--surface-card-dark); color: var(--text-on-dark);
   transition: border-color .15s ease;
 }
 .newsletter input::placeholder { color: #9FB0BD; opacity: 1; }
-.newsletter input:hover { border-color: #6F8B96; }
+.newsletter input:hover { border-color: #8FA6B0; }
 .newsletter input:focus-visible { outline: none; border-color: var(--brand-green); box-shadow: 0 0 0 1px var(--brand-green); }
 .newsletter input[aria-invalid="true"] { border-color: #FF8A80; }
 .nl-btn {
