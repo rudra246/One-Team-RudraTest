@@ -11,6 +11,12 @@
   --brand-forest: #037305;      /* Forest Green */
   --brand-steel: #46626D;       /* Steel Blue-Grey */
 
+  /* Supporting neutrals (from the Services page brief) */
+  --brand-slate: #263746;       /* Dark Slate: card surfaces on dark sections */
+  --brand-text-muted: #C4D0D9;  /* Supporting text on dark backgrounds */
+  --brand-white: #FFFFFF;
+  --brand-light-grey: #F3F6F8;  /* Light section backgrounds */
+
   /* Usage tokens */
   --color-bg-dark: var(--brand-navy);         /* hero, dark sections, footer */
   --color-heading: var(--brand-navy);         /* headings on light backgrounds */
