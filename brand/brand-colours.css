@@ -1,0 +1,22 @@
+/*
+ * One Team US — primary brand colours
+ * Source: brand/One_Team_US_Primary_Brand_Colour_Palette.md
+ * Note: values are visual approximations from the logo; confirm against
+ * official brand assets before treating them as final.
+ */
+:root {
+  /* Core palette */
+  --brand-green: #4FCD3A;       /* Primary Brand Green */
+  --brand-navy: #010F28;        /* Deep Navy */
+  --brand-forest: #037305;      /* Forest Green */
+  --brand-steel: #46626D;       /* Steel Blue-Grey */
+
+  /* Usage tokens */
+  --color-bg-dark: var(--brand-navy);         /* hero, dark sections, footer */
+  --color-heading: var(--brand-navy);         /* headings on light backgrounds */
+  --color-cta-bg: var(--brand-green);         /* primary CTA background */
+  --color-cta-text: var(--brand-navy);        /* primary CTA text */
+  --color-cta-hover: var(--brand-forest);     /* CTA hover / darker green details */
+  --color-accent: var(--brand-green);         /* highlights, active states, key icons */
+  --color-support: var(--brand-steel);        /* secondary graphics, borders */
+}
