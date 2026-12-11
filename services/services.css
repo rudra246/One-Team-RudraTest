@@ -311,19 +311,6 @@ body.page-services {
   .stats { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Final CTA: light transition section with its own dark panel */
-.cta { background: var(--surface-light); padding: clamp(64px, 8vw, 112px) 0; }
-.cta-panel {
-  max-width: 880px; margin: 0 auto; text-align: center;
-  background: var(--surface-dark); color: var(--text-muted-on-dark);
-  border-radius: 20px; padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
-}
-.cta-panel h2 { color: var(--text-on-dark); font-size: clamp(1.875rem, 4vw, 2.75rem); letter-spacing: -.02em; }
-.cta-panel > p { margin: 16px auto 32px; max-width: 56ch; line-height: 1.65; }
-.cta-panel .btn-row { justify-content: center; }
-.cta-phone { margin: 24px 0 0; font-size: .9375rem; }
-.cta-phone a { color: var(--text-on-dark); font-weight: 600; text-decoration-color: var(--brand-green); text-underline-offset: 4px; }
-
 /* Footer */
 .site-footer {
   position: relative;
