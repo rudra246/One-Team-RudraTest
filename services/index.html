@@ -193,22 +193,36 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-brand">
+      <!-- Column 1: Brand -->
+      <div class="footer-col footer-brand">
         <a class="footer-logo" href="https://www.oneteam.us/">
-          <img src="../brand/one-team-logo.png" alt="One Team US logo" width="952" height="289" loading="lazy">
+          <img src="../brand/one-team-logo.png" alt="One Team — Achieving Success Together" width="952" height="289" loading="lazy">
         </a>
-        <!-- TODO: replace with the live footer's exact company description. -->
-        <p>One Team US is a Troy, Michigan-based mobile and web app development company specialising in Odoo ERP, AI &amp; Machine Learning, and Field Service &amp; Sales Automation for home improvement, healthcare and manufacturing businesses, with 15+ years of delivery across Michigan, Ohio and Indiana.</p>
-        <ul class="social">
-          <li><a href="https://www.linkedin.com/company/oneteamus">LinkedIn</a></li>
-          <li><a href="https://www.facebook.com/oneteamus">Facebook</a></li>
-          <li><a href="https://twitter.com/oneteam_us">Twitter</a></li>
-          <li><a href="https://www.youtube.com/@oneteamus">YouTube</a></li>
-        </ul>
+        <!-- TODO: confirm against the live footer's exact company description. -->
+        <p class="footer-desc">One Team US is a Troy, Michigan-based mobile and web app development company specialising in Odoo ERP, AI &amp; Machine Learning, and Field Service &amp; Sales Automation for home improvement, healthcare and manufacturing businesses, with 15+ years of delivery across Michigan, Ohio and Indiana.</p>
+        <div class="footer-social">
+          <h2 class="footer-subhead" id="ft-social">Follow One Team</h2>
+          <ul class="social" aria-labelledby="ft-social">
+            <li><a href="https://www.linkedin.com/company/oneteamus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span></a></li>
+            <li><a href="https://www.facebook.com/oneteamus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Facebook</span></a></li>
+            <li><a href="https://twitter.com/oneteam_us">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+              <span>Twitter</span></a></li>
+            <li><a href="https://www.youtube.com/@oneteamus">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+              <span>YouTube</span></a></li>
+          </ul>
+        </div>
       </div>
-      <nav aria-label="Solutions">
-        <h2>Solutions</h2>
-        <ul>
+
+      <!-- Column 2: Solutions -->
+      <nav class="footer-col" aria-labelledby="ft-solutions">
+        <h2 class="footer-head" id="ft-solutions">Solutions</h2>
+        <ul class="footer-links">
           <li><a href="https://www.oneteam.us/services/application-modernization-cloud-transformation/">Application Modernization</a></li>
           <li><a href="https://www.oneteam.us/services/ai-machine-learning/">AI &amp; Machine Learning</a></li>
           <li><a href="https://www.oneteam.us/services/field-service-sales-automation/">Field Sales Automation</a></li>
@@ -218,50 +232,69 @@
           <li><a href="https://www.oneteam.us/services/odoo-erp-business-automation/">Odoo ERP &amp; Automation</a></li>
         </ul>
       </nav>
-      <nav aria-label="Industries">
-        <h2>Industries</h2>
-        <ul>
-          <li><a href="https://www.oneteam.us/industry-focus/home-improvement/">Home Improvement</a></li>
-          <li><a href="https://www.oneteam.us/industry-focus/health-care/">Healthcare</a></li>
-          <li><a href="https://www.oneteam.us/industry-focus/manufacturing/">Manufacturing</a></li>
-        </ul>
-        <h2>Company</h2>
-        <ul>
-          <li><a href="https://www.oneteam.us/company/about-us/">About Us</a></li>
-          <li><a href="https://www.oneteam.us/company/careers/">Careers</a></li>
-          <li><a href="https://www.oneteam.us/company/contact-us/">Contact Us</a></li>
-          <li><a href="https://www.oneteam.us/locations/">Locations</a></li>
-          <li><a href="https://www.oneteam.us/locations/michigan/">Michigan</a></li>
-          <li><a href="https://www.oneteam.us/locations/michigan/midland/">Midland, MI</a></li>
-          <li><a href="https://www.oneteam.us/company/blog/">Blog</a></li>
-          <li><a href="https://www.oneteam.us/company/technology-partners/">Technology Partners</a></li>
-        </ul>
-      </nav>
-      <div>
-        <h2>Contact</h2>
-        <address>
-          One Team US, LLC<br>
-          880 W Long Lake Rd, Suite 225<br>
-          Troy, MI 48098<br>
-          <a href="tel:+12482509200">(248) 250-9200</a><br>
-          <a href="mailto:hello@oneteam.us">hello@oneteam.us</a>
+
+      <!-- Column 3: Explore (Industries + Company) -->
+      <div class="footer-col footer-explore">
+        <nav aria-labelledby="ft-industries">
+          <h2 class="footer-head" id="ft-industries">Industries</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.oneteam.us/industry-focus/home-improvement/">Home Improvement</a></li>
+            <li><a href="https://www.oneteam.us/industry-focus/health-care/">Healthcare</a></li>
+            <li><a href="https://www.oneteam.us/industry-focus/manufacturing/">Manufacturing</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="ft-company">
+          <h2 class="footer-head" id="ft-company">Company</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.oneteam.us/company/about-us/">About Us</a></li>
+            <li><a href="https://www.oneteam.us/company/careers/">Careers</a></li>
+            <li><a href="https://www.oneteam.us/company/contact-us/">Contact Us</a></li>
+            <li><a href="https://www.oneteam.us/locations/">Locations</a></li>
+            <li><a href="https://www.oneteam.us/locations/michigan/">Michigan</a></li>
+            <li><a href="https://www.oneteam.us/locations/michigan/midland/">Midland, MI</a></li>
+            <li><a href="https://www.oneteam.us/company/blog/">Blog</a></li>
+            <li><a href="https://www.oneteam.us/company/technology-partners/">Technology Partners</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Column 4: Contact & Updates -->
+      <div class="footer-col footer-contact">
+        <h2 class="footer-head" id="ft-contact">Contact</h2>
+        <address aria-labelledby="ft-contact">
+          <span class="contact-name">One Team US, LLC</span>
+          <span class="contact-addr">880 W Long Lake Rd, Suite 225<br>Troy, MI 48098</span>
+          <a class="contact-link" href="tel:+12482509200">(248) 250-9200</a>
+          <a class="contact-link" href="mailto:hello@oneteam.us">hello@oneteam.us</a>
         </address>
-        <h2>Stay Updated</h2>
-        <!-- TODO: wire to the live site's newsletter endpoint; not captured. -->
-        <form class="newsletter" onsubmit="return false;">
-          <label class="visually-hidden" for="nl-email">Email address</label>
-          <input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
-        </form>
+
+        <div class="footer-newsletter">
+          <h2 class="footer-head" id="ft-news">Stay Updated</h2>
+          <!-- TODO: set data-endpoint to the live site's newsletter endpoint (not captured).
+               Until then, valid submissions show an honest "could not subscribe" error, never a fake success. -->
+          <form class="newsletter" novalidate aria-labelledby="ft-news" data-endpoint="">
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <div class="newsletter-row">
+              <input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required aria-describedby="nl-status">
+              <button class="nl-btn" type="submit">Subscribe</button>
+            </div>
+            <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>© 2025 One Team US, LLC, Mobile &amp; Web Application Development Company. All rights reserved. WBENC &amp; MMSDC Certified.</p>
-      <ul>
-        <li><a href="https://www.oneteam.us/company/privacy-policy/">Privacy Policy</a></li>
-        <li><a href="https://www.oneteam.us/company/terms-of-service/">Terms of Service</a></li>
-        <li><a href="https://www.oneteam.us/sitemap.xml">Sitemap</a></li>
-      </ul>
+
+    <div class="footer-legal">
+      <div class="container footer-bottom">
+        <p>© 2025 One Team US, LLC, Mobile &amp; Web Application Development Company. All rights reserved. <span class="cert">WBENC &amp; MMSDC Certified.</span></p>
+        <nav aria-label="Legal">
+          <ul>
+            <li><a href="https://www.oneteam.us/company/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://www.oneteam.us/company/terms-of-service/">Terms of Service</a></li>
+            <li><a href="https://www.oneteam.us/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </footer>
 
@@ -289,6 +322,44 @@
           setOpen(false);
           btn.focus();
         }
+      });
+    })();
+
+    (function () {
+      var form = document.querySelector('.newsletter');
+      var input = form.querySelector('input[type="email"]');
+      var status = form.querySelector('.nl-status');
+      var btn = form.querySelector('button');
+      function setState(state, msg) {
+        form.dataset.state = state;
+        status.textContent = msg;
+        input.setAttribute('aria-invalid', state === 'invalid' ? 'true' : 'false');
+      }
+      input.addEventListener('input', function () {
+        if (form.dataset.state === 'invalid' && input.validity.valid) setState('', '');
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!input.value.trim()) { setState('invalid', 'Please enter your email address.'); input.focus(); return; }
+        if (!input.validity.valid) { setState('invalid', 'Please enter a valid email address, like name@company.com.'); input.focus(); return; }
+        var endpoint = form.dataset.endpoint;
+        if (!endpoint) {
+          // No endpoint wired yet: never claim success.
+          setState('error', 'Sorry, we couldn’t subscribe you right now. Please try again later.');
+          return;
+        }
+        btn.disabled = true;
+        setState('pending', 'Subscribing…');
+        fetch(endpoint, { method: 'POST', body: new FormData(form) })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            setState('success', 'Thanks — you’re subscribed.');
+            form.reset();
+          })
+          .catch(function () {
+            setState('error', 'Sorry, we couldn’t subscribe you right now. Please try again later.');
+          })
+          .then(function () { btn.disabled = false; });
       });
     })();
   </script>
