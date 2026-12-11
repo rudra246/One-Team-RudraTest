@@ -353,28 +353,49 @@ body.page-services {
 .pcta-phone a:hover { text-decoration-color: var(--brand-green); }
 @media (max-width: 479px) { .pcta-btn { width: 100%; } }
 
-/* Track record */
-.track { background: var(--surface-dark); padding: clamp(64px, 8vw, 112px) 0; border-top: 1px solid rgba(70, 98, 109, .45); } /* separates it from the navy CTA above, matching the footer edge */
-.track .section-title { color: var(--text-on-dark); text-align: center; }
-.stats { display: grid; gap: 20px; grid-template-columns: repeat(4, 1fr); }
-.stat {
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-  padding: 32px 20px; background: var(--surface-card-dark);
-  border: 1px solid var(--line-dark); border-radius: var(--radius);
+/* Track record: light editorial split */
+.track {
+  position: relative; overflow: hidden;
+  padding: clamp(72px, 8vw, 104px) 0;
+  background:
+    radial-gradient(ellipse 40% 70% at 100% 50%, rgba(79, 205, 58, .06), transparent 70%), /* faint edge wash */
+    var(--surface-light);
 }
-.stat-icon {
-  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 10px;
-  border-radius: 10px; background: rgba(70, 98, 109, .45);
+.track-inner {
+  display: grid; align-items: start;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: clamp(40px, 6vw, 96px);
 }
-.stat-icon svg {
-  width: 26px; height: 26px; fill: none; stroke: var(--brand-green);
-  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+.track .track-eyebrow {
+  margin: 0; font-size: .8125rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--brand-forest);
 }
-.stat-num { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 600; letter-spacing: -.02em; color: var(--brand-green); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.stat-label { color: var(--text-muted-on-dark); font-weight: 500; }
+.page-services .track h2 { margin-top: 12px; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -.02em; color: var(--brand-navy); }
+.track .track-copy { margin: 16px 0 0; max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.0625rem); line-height: 1.65; color: #4A5A66; }
 
-@media (max-width: 1023px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
+/* 2 x 2 metrics: internal dividers only, no outer border, no cards */
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.metric { display: flex; flex-direction: column; gap: 6px; padding: 28px clamp(20px, 3vw, 40px); }
+.metric:nth-child(odd) { padding-left: 0; border-right: 1px solid #D6DEE4; }
+.metric:nth-child(-n+2) { padding-top: 4px; border-bottom: 1px solid #D6DEE4; }
+.metric:nth-child(n+3) { padding-bottom: 4px; }
+.metric-value {
+  font-size: clamp(2.5rem, 4.6vw, 3.5rem); font-weight: 600; line-height: 1.05;
+  letter-spacing: -.03em; color: var(--brand-navy); font-variant-numeric: tabular-nums;
+}
+.metric-label { font-size: 1rem; font-weight: 500; line-height: 1.4; color: #4A5A66; }
+
+/* Tablet and below: stack intro above metrics */
+@media (max-width: 899px) {
+  .track-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .track .track-copy { max-width: 56ch; }
+}
+/* Very narrow: single-column list with horizontal separators only */
+@media (max-width: 359px) {
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+  .metric, .metric:nth-child(odd), .metric:nth-child(-n+2), .metric:nth-child(n+3) { padding: 20px 0; border-right: 0; border-bottom: 1px solid #D6DEE4; }
+  .metric:first-child { padding-top: 0; }
+  .metric:last-child { border-bottom: 0; padding-bottom: 0; }
 }
 
 /* Footer */
