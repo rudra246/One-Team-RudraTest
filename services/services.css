@@ -354,7 +354,7 @@ body.page-services {
 @media (max-width: 479px) { .pcta-btn { width: 100%; } }
 
 /* Track record */
-.track { background: var(--surface-dark); padding: clamp(64px, 8vw, 112px) 0; }
+.track { background: var(--surface-dark); padding: clamp(64px, 8vw, 112px) 0; border-top: 1px solid rgba(70, 98, 109, .45); } /* separates it from the navy CTA above, matching the footer edge */
 .track .section-title { color: var(--text-on-dark); text-align: center; }
 .stats { display: grid; gap: 20px; grid-template-columns: repeat(4, 1fr); }
 .stat {
