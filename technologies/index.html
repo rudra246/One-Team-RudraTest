@@ -65,8 +65,8 @@
   </header>
 
   <main id="main">
-    <!-- 1. Hero (light) -->
-    <section class="hero hero--light" aria-labelledby="hero-title">
+    <!-- 1. Hero (dark, same treatment as the Services pages) -->
+    <section class="hero hero--tech surface-dark" aria-labelledby="hero-title">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
@@ -90,25 +90,60 @@
           </ul>
         </div>
 
-        <!-- Decorative map of the four category groups below (aria-hidden: the same content follows as real links). -->
-        <div class="stack-visual" aria-hidden="true">
-          <div class="layer">
-            <span class="layer-name">Application Development</span>
-            <span class="layer-items"><b>Frontend</b><b>Backend</b><b>Mobile</b></span>
+        <!-- Technology map: a quick index to the four groups below. Each row jumps to its group. -->
+        <nav class="tech-map" aria-labelledby="map-title">
+          <div class="map-head">
+            <p class="map-title" id="map-title">Technology map</p>
+            <p class="map-meta">4 groups · 9 areas</p>
           </div>
-          <div class="layer">
-            <span class="layer-name">Data &amp; Intelligence</span>
-            <span class="layer-items"><b>Databases</b><b>AI &amp; ML</b></span>
-          </div>
-          <div class="layer">
-            <span class="layer-name">Enterprise Platforms &amp; Integration</span>
-            <span class="layer-items"><b>Microsoft .NET</b><b>Odoo ERP</b><b>APIs</b></span>
-          </div>
-          <div class="layer">
-            <span class="layer-name">Cloud &amp; Operations</span>
-            <span class="layer-items"><b>Cloud &amp; DevOps</b></span>
-          </div>
-        </div>
+          <ol class="map-list">
+            <li>
+              <a class="map-row" href="#app-development">
+                <span class="map-node" aria-hidden="true"></span>
+                <span class="map-text">
+                  <span class="map-name">Application Development</span>
+                  <span class="map-count">3 areas</span>
+                </span>
+                <svg class="map-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <ul class="map-chips" aria-label="Application Development areas"><li>Frontend</li><li>Backend</li><li>Mobile</li></ul>
+            </li>
+            <li>
+              <a class="map-row" href="#data-intelligence">
+                <span class="map-node" aria-hidden="true"></span>
+                <span class="map-text">
+                  <span class="map-name">Data &amp; Intelligence</span>
+                  <span class="map-count">2 areas</span>
+                </span>
+                <svg class="map-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <ul class="map-chips" aria-label="Data &amp; Intelligence areas"><li>Databases</li><li>AI &amp; ML</li></ul>
+            </li>
+            <li>
+              <a class="map-row" href="#platforms-integration">
+                <span class="map-node" aria-hidden="true"></span>
+                <span class="map-text">
+                  <span class="map-name">Enterprise Platforms &amp; Integration</span>
+                  <span class="map-count">3 areas</span>
+                </span>
+                <svg class="map-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <ul class="map-chips" aria-label="Enterprise Platforms &amp; Integration areas"><li>Microsoft .NET</li><li>Odoo ERP</li><li>APIs</li></ul>
+            </li>
+            <li>
+              <a class="map-row" href="#cloud-operations">
+                <span class="map-node" aria-hidden="true"></span>
+                <span class="map-text">
+                  <span class="map-name">Cloud &amp; Operations</span>
+                  <span class="map-count">1 area</span>
+                </span>
+                <svg class="map-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <ul class="map-chips" aria-label="Cloud &amp; Operations areas"><li>Cloud &amp; DevOps</li></ul>
+            </li>
+          </ol>
+          <p class="map-foot">Select a group to jump to its categories.</p>
+        </nav>
       </div>
     </section>
 
@@ -156,7 +191,7 @@
         </div>
 
         <!-- Group A -->
-        <section class="tech-group-block" aria-labelledby="group-app">
+        <section class="tech-group-block" id="app-development" aria-labelledby="group-app" tabindex="-1">
           <div class="group-head">
             <h3 id="group-app">Application Development</h3>
             <p>The screens people use, the services behind them, and the platform they run on.</p>
@@ -187,7 +222,7 @@
         </section>
 
         <!-- Group B -->
-        <section class="tech-group-block" aria-labelledby="group-data">
+        <section class="tech-group-block" id="data-intelligence" aria-labelledby="group-data" tabindex="-1">
           <div class="group-head">
             <h3 id="group-data">Data &amp; Intelligence</h3>
             <p>Where business data lives, how it is protected, and how it becomes answers.</p>
@@ -211,7 +246,7 @@
         </section>
 
         <!-- Group C -->
-        <section class="tech-group-block" aria-labelledby="group-platforms">
+        <section class="tech-group-block" id="platforms-integration" aria-labelledby="group-platforms" tabindex="-1">
           <div class="group-head">
             <h3 id="group-platforms">Enterprise Platforms &amp; Integration</h3>
             <p>The platforms a business already runs on, and the connections that keep their records in step.</p>
@@ -242,7 +277,7 @@
         </section>
 
         <!-- Group D -->
-        <section class="tech-group-block" aria-labelledby="group-cloud">
+        <section class="tech-group-block" id="cloud-operations" aria-labelledby="group-cloud" tabindex="-1">
           <div class="group-head">
             <h3 id="group-cloud">Cloud &amp; Operations</h3>
             <p>How applications are hosted, deployed and kept running.</p>

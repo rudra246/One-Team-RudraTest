@@ -6,42 +6,73 @@
  * Colours come from tokens only.
  */
 
-/* ---------- 1. Hero ---------- */
-/* Same top spacing as the other heroes, so the breadcrumb sits in the same place on every page */
-.page-technologies .hero--light { padding-top: clamp(32px, 4vw, 56px); }
+/* ---------- 1. Hero: dark, the Services-page treatment (.hero.surface-dark from services.css) ---------- */
+.hero--tech .hero-columns { align-items: center; }
+.page-services .hero--tech h1 {
+  font-size: clamp(2.375rem, 4.2vw, 3.375rem); line-height: 1.08; letter-spacing: -.03em; max-width: 12em;
+}
+.hero--tech .hero-copy { margin: 18px 0 32px; max-width: 54ch; color: var(--text-muted-on-dark); }
+.hero--tech .hero-proof li { color: var(--text-muted-on-dark); }
+.hero--tech .hero-proof svg { stroke: var(--brand-green); }
 .hero-proof .proof-link {
   display: inline-block; padding: 4px 0; color: inherit;
-  text-decoration: underline; text-decoration-color: rgba(3, 115, 5, .45); text-underline-offset: 4px;
-  transition: text-decoration-color .15s ease;
+  text-decoration: underline; text-decoration-color: rgba(79, 205, 58, .55); text-underline-offset: 4px;
+  transition: color .15s ease, text-decoration-color .15s ease;
 }
-.hero-proof .proof-link:hover { text-decoration-color: var(--brand-forest); }
+.hero-proof .proof-link:hover { color: var(--text-on-dark); text-decoration-color: var(--brand-green); }
 
-/* Decorative map of the four category groups */
-.stack-visual {
-  display: grid; gap: 14px; padding: clamp(18px, 2.4vw, 28px);
-  background: var(--brand-white); border: 1px solid var(--line-light); border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(1, 15, 40, .04), 0 24px 56px rgba(1, 15, 40, .08);
+/* Technology map: a real index of the four groups. Each row is one link with a clear hover,
+   focus and arrow cue; the chips underneath preview what the group contains. */
+.tech-map {
+  position: relative; padding: clamp(20px, 2.4vw, 28px);
+  background: linear-gradient(180deg, rgba(38, 55, 70, .72), rgba(38, 55, 70, .45));
+  border: 1px solid var(--line-dark); border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
 }
-.layer {
-  position: relative; display: grid; gap: 10px;
-  padding: 14px 16px 16px 44px;
-  background: var(--surface-light); border: 1px solid var(--line-light); border-radius: 14px;
+.tech-map p { margin: 0; }
+.map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 16px; border-bottom: 1px solid var(--line-dark); }
+.map-title { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--text-on-dark); }
+.map-meta { font-size: .8125rem; line-height: 1.4; color: var(--text-muted-on-dark); }
+
+.map-list { list-style: none; margin: 0; padding: 8px 0 0; }
+.map-list > li { position: relative; padding: 6px 0 10px; }
+/* connector between nodes */
+.map-list > li:not(:last-child)::before {
+  content: ""; position: absolute; left: 21px; top: 32px; bottom: -14px; width: 1px;
+  background: linear-gradient(180deg, rgba(79, 205, 58, .55), rgba(196, 208, 217, .18));
 }
-.layer::before { /* node */
-  content: ""; position: absolute; left: 17px; top: 18px; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--brand-white); border: 2px solid var(--brand-forest);
+.map-row {
+  position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr) 20px; align-items: center; gap: 14px;
+  min-height: 48px; padding: 8px 12px 8px 12px; border-radius: 12px;
+  text-decoration: none; color: var(--text-on-dark);
+  border: 1px solid transparent;
+  transition: background-color .2s ease, border-color .2s ease;
 }
-.layer::after { /* connector to the next layer */
-  content: ""; position: absolute; left: 22px; top: 32px; bottom: -33px; width: 1px; background: #B9C6CF;
+.map-node {
+  position: relative; z-index: 1; width: 12px; height: 12px; margin-left: 3px; border-radius: 50%;
+  background: var(--brand-navy); border: 2px solid var(--brand-green);
+  transition: background-color .2s ease;
 }
-.layer:last-child::after { display: none; }
-.layer-name { font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-steel); }
-.layer-items { display: flex; flex-wrap: wrap; gap: 8px; }
-.layer-items b {
-  padding: 6px 12px; font-size: .875rem; font-weight: 500; line-height: 1.3; color: var(--brand-navy);
-  background: var(--brand-white); border: 1px solid var(--line-light); border-radius: 8px;
+.map-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.map-name { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.map-count { font-size: .8125rem; line-height: 1.4; color: var(--text-muted-on-dark); }
+.map-arrow {
+  width: 18px; height: 18px; fill: none; stroke: var(--brand-green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .7; transition: transform .2s ease, opacity .2s ease;
 }
-@media (max-width: 1023px) { .stack-visual { max-width: 620px; } }
+.map-row:hover, .map-row:focus-visible { background: rgba(79, 205, 58, .08); border-color: rgba(79, 205, 58, .35); }
+.map-row:hover .map-node, .map-row:focus-visible .map-node { background: var(--brand-green); }
+.map-row:hover .map-arrow, .map-row:focus-visible .map-arrow { opacity: 1; transform: translateX(3px); }
+.map-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.map-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0 12px 0 44px; list-style: none; }
+.map-chips li {
+  padding: 4px 10px; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: #DCE4EA;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(196, 208, 217, .18); border-radius: 999px;
+}
+.map-foot { padding: 14px 4px 0; border-top: 1px solid var(--line-dark); font-size: .8125rem; line-height: 1.5; color: var(--text-muted-on-dark); }
+@media (max-width: 1023px) { .tech-map { max-width: 620px; } }
+@media (max-width: 479px) { .map-chips { padding-left: 12px; } .map-list > li:not(:last-child)::before { display: none; } }
 
 /* ---------- 3. Categories ---------- */
 .tech-categories { scroll-margin-top: 66px; } /* clears the sticky header when the hero button jumps here */
@@ -57,6 +88,10 @@
 .start-points a { display: inline-block; padding: 12px 0; font-size: .9375rem; line-height: 1.35; } /* 44px+ tap height */
 
 .tech-group-block + .tech-group-block { margin-top: clamp(40px, 5vw, 56px); }
+.tech-group-block { scroll-margin-top: 90px; } /* lands below the sticky header from the hero map */
+.tech-group-block:focus { outline: none; }
+/* The group you jumped to gets a green rule, so you can see where you landed */
+.tech-group-block:target .group-head { border-top: 2px solid var(--brand-forest); padding-top: 17px; }
 .group-head {
   display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: baseline; gap: 6px 32px;
   margin-bottom: 20px; padding-top: 18px; border-top: 1px solid #D6DEE4;
@@ -136,4 +171,5 @@
 @media (prefers-reduced-motion: reduce) {
   .tc-card:hover { transform: none; }
   .tc-card:hover .btn-arrow { transform: none; }
+  .map-row:hover .map-arrow, .map-row:focus-visible .map-arrow { transform: none; }
 }
