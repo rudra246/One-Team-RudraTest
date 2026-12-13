@@ -8,6 +8,89 @@
  * Colours come from tokens (brand-colours.css and the .page-services block).
  */
 
+/* ---------- 1. Hero background: interactive "connected operations" field ----------
+   Decorative layer behind the hero content (.hero-columns is z-index 1). Fully composed with
+   CSS/SVG alone; home.js only adds the desktop spotlight (--sx/--sy/--so) and node response (--n/--p). */
+.page-home .hero--light::before { display: none; } /* replaced by .hb-glow below */
+.hero-bg {
+  --sx: 70%; --sy: 45%; --so: 0;
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.hb-glow, .hb-grid { position: absolute; inset: 0; }
+
+/* Ambient green light, strongest behind the dashboard */
+.hb-glow {
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 34% 46% at 74% 48%, rgba(79, 205, 58, .11), rgba(79, 205, 58, .04) 55%, transparent 75%),
+    radial-gradient(ellipse 22% 30% at 90% 14%, rgba(79, 205, 58, .07), transparent 70%);
+  animation: hb-drift 26s ease-in-out infinite alternate, hb-fade .7s ease-out both;
+}
+
+/* Fine technical grid, quieter behind the text column */
+.hb-grid {
+  background-image:
+    linear-gradient(to right, rgba(70, 98, 109, .075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(70, 98, 109, .075) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .45) 38%, #000 62%), linear-gradient(to bottom, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, .3) 0%, rgba(0, 0, 0, .45) 38%, #000 62%), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect;
+}
+/* The same grid in brand green, revealed only inside the soft spotlight */
+.hb-grid--lit {
+  background-image:
+    linear-gradient(to right, rgba(3, 115, 5, .2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 115, 5, .2) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(260px circle at var(--sx) var(--sy), #000, rgba(0, 0, 0, .35) 45%, transparent 75%);
+  -webkit-mask-composite: source-over;
+  mask-image: radial-gradient(260px circle at var(--sx) var(--sy), #000, rgba(0, 0, 0, .35) 45%, transparent 75%);
+  mask-composite: add;
+  opacity: var(--so); transition: opacity .45s ease;
+}
+
+/* Workflow paths and nodes */
+.hb-flow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hb-path {
+  --p: 0;
+  fill: none; stroke: var(--brand-forest); stroke-width: 1.25; stroke-linecap: round;
+  opacity: calc(.16 + var(--p) * .3);
+  animation: hb-fade .6s ease-out both;
+}
+.hb-path:nth-of-type(2) { animation-delay: .08s; } .hb-path:nth-of-type(3) { animation-delay: .16s; }
+.hb-path--quiet { opacity: calc(.09 + var(--p) * .2); }
+.hb-node {
+  --n: 0;
+  fill: var(--brand-white); stroke: var(--brand-forest); stroke-width: 1.5;
+  opacity: calc(.42 + var(--n) * .58);
+  transform-box: fill-box; transform-origin: center; transform: scale(calc(1 + var(--n) * .45));
+  animation: hb-fade .6s ease-out .2s both;
+}
+.hb-node--breathe { animation: hb-fade .6s ease-out .2s both, hb-breathe 7s ease-in-out 1s infinite alternate; }
+
+@keyframes hb-fade { from { opacity: 0; } }
+@keyframes hb-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-2.5%, 2%, 0); } }
+@keyframes hb-breathe { from { fill: var(--brand-white); } to { fill: #DDF3D7; } }
+
+/* Tablet and phone: simpler, static field (pointer effects are desktop-only in home.js) */
+@media (max-width: 1023px) {
+  .hb-path--quiet, .hb-node[data-path="low"], .hb-grid--lit { display: none; }
+  .hb-glow { background: radial-gradient(ellipse 60% 30% at 60% 78%, rgba(79, 205, 58, .09), transparent 72%); animation: hb-fade .7s ease-out both; }
+  .hb-grid { -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .35), #000 60%, transparent); mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .35), #000 60%, transparent); }
+  .hb-node--breathe { animation: hb-fade .6s ease-out .2s both; }
+}
+
+/* Phones: the scaled-up field would run the top path through the headline, so drop it */
+@media (max-width: 767px) {
+  .hb-flow [data-path="top"] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-glow, .hb-path, .hb-node, .hb-node--breathe { animation: none; }
+  .hb-grid--lit { display: none; }
+}
+
 /* ---------- 1. Hero illustration: interactive sample dashboard ----------
    Everything inside is sized in em, and em follows the visual's width (container query units),
    so the composition scales as one piece instead of cropping. */
