@@ -1,4 +1,4 @@
-/* One Team US — shared page behaviour: mobile menu, footer newsletter, FAQ accordion.
+/* One Team US — shared page behaviour: mobile menu, navbar dropdowns, footer newsletter, FAQ accordion.
    Each block is skipped when its markup is not on the page. */
 
 (function () {
@@ -20,6 +20,227 @@
       btn.focus();
     }
   });
+})();
+
+/* Navbar dropdowns: one compact, text-only list per top-level item, built from the data below
+   (labels and routes taken from the live site's navigation). Each parent keeps its own link;
+   a separate chevron button opens the list (disclosure pattern, not an ARIA menu).
+   Desktop: hover or click, one open at a time, Escape / click outside to close.
+   Mobile drawer: tap the chevron to expand the list in place. Without JavaScript the
+   top-level links still work. */
+(function () {
+  var nav = document.getElementById('site-nav');
+  var logo = document.querySelector('.site-logo');
+  if (!nav || !logo) return;
+
+  var LIVE = 'https://www.oneteam.us';
+  // Pages rebuilt in this repository open locally; everything else opens on the live site.
+  var LOCAL = {
+    '/services/': 'services/index.html',
+    '/services/mobile-app-development/': 'services/mobile-app-development/index.html',
+    '/technologies/': 'technologies/index.html',
+    '/industry-focus/': 'industry-focus/index.html',
+    '/our-work/': 'our-work/index.html',
+    '/company/': 'company/index.html'
+  };
+  var root = (logo.getAttribute('href') || '').replace(/index\.html$/, '');
+  function resolve(path) { return LOCAL[path] ? root + LOCAL[path] : LIVE + path; }
+
+  // [label, live path]. Order follows the live navigation. IoT & Fleet Tracking is hidden on the
+  // live site (its page returns 404), so it is left out here too.
+  var MENUS = {
+    'Services': [{ items: [
+      ['Mobile App Development', '/services/mobile-app-development/'],
+      ['Application Modernization & Cloud Transformation', '/services/application-modernization-cloud-transformation/'],
+      ['Custom Software & Product Development', '/services/custom-software-product-development/'],
+      ['Odoo ERP & Business Automation', '/services/odoo-erp-business-automation/'],
+      ['Web & Portal Development', '/services/web-portal-development/'],
+      ['AI & Machine Learning', '/services/ai-machine-learning/'],
+      ['E-commerce & Ordering Platform', '/services/ecommerce-ordering-platform/'],
+      ['Field Service & Sales Automation', '/services/field-service-sales-automation/']
+    ] }],
+    'Technologies': [{ items: [
+      ['Frontend Frameworks', '/technologies/frontend-frameworks/'],
+      ['Backend Frameworks', '/technologies/backend-frameworks/'],
+      ['Mobile & Cross-Platform', '/technologies/mobile-cross-platform/'],
+      ['Cloud & DevOps', '/technologies/cloud-devops/'],
+      ['AI/ML & Data', '/technologies/ai-ml-data/'],
+      ['Databases & Storage', '/technologies/databases-storage/'],
+      ['API Integrations', '/technologies/api-integrations/'],
+      ['Microsoft .NET Stack', '/technologies/microsoft-dotnet-stack/'],
+      ['Odoo ERP', '/technologies/odoo-erp/']
+    ] }],
+    // 18 links: kept in the live site's two groups (featured first) and set in columns.
+    'Industry Focus': [
+      { label: 'Key industries', items: [
+        ['Home Improvement', '/industry-focus/home-improvement/'],
+        ['Healthcare', '/industry-focus/health-care/'],
+        ['Manufacturing', '/industry-focus/manufacturing/'],
+        ['All Industries', '/industry-focus/']
+      ] },
+      { label: 'More industries', cols: true, items: [
+        ['Retail & E-commerce', '/industry-focus/retail-ecommerce/'],
+        ['Education', '/industry-focus/education/'],
+        ['Food & Restaurant', '/industry-focus/food-app-restaurant/'],
+        ['Automotive', '/industry-focus/automotive/'],
+        ['Legal', '/industry-focus/legal/'],
+        ['Construction', '/industry-focus/construction/'],
+        ['Finance', '/industry-focus/finance/'],
+        ['Entertainment', '/industry-focus/entertainment/'],
+        ['Public Sector', '/industry-focus/public-sector/'],
+        ['Dispatch & Logistics', '/industry-focus/dispatch-logistics/'],
+        ['Agriculture', '/industry-focus/agriculture/'],
+        ['Tourism', '/industry-focus/tourism/'],
+        ['Community', '/industry-focus/community/'],
+        ['Entrepreneur Services', '/industry-focus/entrepreneur-services/']
+      ] }
+    ],
+    'Our Work': [{ items: [
+      ['Portfolio', '/our-work/portfolio/'],
+      ['Case Studies', '/our-work/case-studies/']
+    ] }],
+    'Company': [{ items: [
+      ['About Us', '/company/about-us/'],
+      ['Certifications', '/company/certifications/'],
+      ['Technology Partners', '/company/technology-partners/'],
+      ['Clients', '/company/clients/'],
+      ['Leadership', '/company/leadership/'],
+      ['Careers', '/company/careers/'],
+      ['Blog', '/company/blog/'],
+      ['News', '/company/news/'],
+      ['Reviews & Recognition', '/company/reviews-recognition/'],
+      ['Contact Us', '/company/contact-us/'],
+      ['Videos', '/company/videos/'],
+      ['Products', '/company/products/']
+    ] }]
+  };
+
+  var desktop = window.matchMedia('(min-width: 1140px)');
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  function clean(u) { return u.split('#')[0].replace(/index\.html$/, ''); }
+  var here = clean(window.location.href);
+  var menus = [];
+
+  function setOpen(m, open) {
+    m.btn.setAttribute('aria-expanded', String(open));
+    m.li.classList.toggle('is-open', open);
+    if (!open) return;
+    menus.forEach(function (o) { if (o !== m) setOpen(o, false); });
+    m.panel.classList.remove('nav-menu--right');
+    if (desktop.matches && m.panel.getBoundingClientRect().right > window.innerWidth - 16) {
+      m.panel.classList.add('nav-menu--right');
+    }
+  }
+  function closeAll() { menus.forEach(function (m) { setOpen(m, false); }); }
+
+  Array.prototype.forEach.call(nav.querySelectorAll(':scope > ul > li'), function (li) {
+    var a = li.querySelector(':scope > a');
+    if (!a) return;
+    var name = a.textContent.trim();
+    var groups = MENUS[name];
+    if (!groups) return; // direct link with no children: no chevron
+    var id = 'menu-' + name.toLowerCase().replace(/[^a-z]+/g, '-');
+
+    li.classList.add('has-menu');
+    var parent = document.createElement('div');
+    parent.className = 'nav-parent';
+    li.insertBefore(parent, a);
+    parent.appendChild(a);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-chevron';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
+    btn.innerHTML = '<span class="visually-hidden">' + name + ' pages</span>' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    parent.appendChild(btn);
+
+    var panel = document.createElement('div');
+    panel.className = 'nav-menu' + (groups.length > 1 ? ' nav-menu--groups' : '');
+    panel.id = id;
+    var inner = document.createElement('div');
+    inner.className = 'nav-menu-inner';
+    groups.forEach(function (g, gi) {
+      var wrap = document.createElement('div');
+      wrap.className = 'nav-group';
+      var ul = document.createElement('ul');
+      if (g.label) {
+        var lab = document.createElement('p');
+        lab.className = 'nav-group-label';
+        lab.id = id + '-g' + gi;
+        lab.textContent = g.label;
+        wrap.appendChild(lab);
+        ul.setAttribute('aria-labelledby', lab.id);
+      }
+      if (g.cols) ul.className = 'nav-cols';
+      g.items.forEach(function (it) {
+        var item = document.createElement('li');
+        var link = document.createElement('a');
+        link.href = resolve(it[1]);
+        link.textContent = it[0];
+        if (clean(link.href) === here) link.setAttribute('aria-current', 'page');
+        item.appendChild(link);
+        ul.appendChild(item);
+      });
+      wrap.appendChild(ul);
+      inner.appendChild(wrap);
+    });
+    panel.appendChild(inner);
+    li.appendChild(panel);
+
+    var m = { li: li, btn: btn, panel: panel, viaHover: false, timer: null };
+    menus.push(m);
+    function links() { return Array.prototype.slice.call(panel.querySelectorAll('a')); }
+
+    btn.addEventListener('click', function () {
+      if (m.viaHover) { m.viaHover = false; setOpen(m, true); return; } // already shown by hover: keep it open
+      setOpen(m, btn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Desktop pointer: open on hover, close shortly after leaving (the panel's hover bridge prevents flicker)
+    li.addEventListener('mouseenter', function () {
+      if (!desktop.matches || !canHover.matches) return;
+      clearTimeout(m.timer);
+      if (btn.getAttribute('aria-expanded') !== 'true') { m.viaHover = true; setOpen(m, true); }
+    });
+    li.addEventListener('mouseleave', function () {
+      if (!desktop.matches || !canHover.matches) return;
+      m.timer = setTimeout(function () { m.viaHover = false; setOpen(m, false); }, 160);
+    });
+
+    li.addEventListener('keydown', function (e) {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      var list = links();
+      var i = list.indexOf(document.activeElement);
+      if (e.key === 'Escape' && open) {
+        e.stopPropagation(); // close this list, not the whole mobile drawer
+        setOpen(m, false);
+        btn.focus();
+      } else if (e.key === 'ArrowDown' && (e.target === btn || i > -1)) {
+        e.preventDefault();
+        if (!open) setOpen(m, true);
+        list[Math.min(i + 1, list.length - 1)].focus();
+      } else if (e.key === 'ArrowUp' && i > -1) {
+        e.preventDefault();
+        if (i === 0) btn.focus(); else list[i - 1].focus();
+      }
+    });
+
+    // Desktop: tabbing out of the item closes its list
+    li.addEventListener('focusout', function () {
+      if (!desktop.matches) return;
+      setTimeout(function () { if (!li.contains(document.activeElement)) setOpen(m, false); }, 0);
+    });
+  });
+
+  if (!menus.length) return;
+  document.addEventListener('click', function (e) {
+    if (!desktop.matches) return;
+    menus.forEach(function (m) { if (!m.li.contains(e.target)) setOpen(m, false); });
+  });
+  var onChange = function () { closeAll(); };
+  if (desktop.addEventListener) desktop.addEventListener('change', onChange); else desktop.addListener(onChange);
 })();
 
 (function () {

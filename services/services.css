@@ -129,6 +129,82 @@ body.page-services {
   .nav-cta .btn { min-height: var(--btn-h-default); } /* full-size tap targets in the mobile menu */
 }
 
+/* Navbar dropdowns (built by site.js): text-only lists, no descriptions, icons or promos.
+   The parent link keeps its destination; the chevron button opens the list. */
+.nav-parent { display: flex; align-items: center; }
+.site-nav .nav-parent > a { padding-right: 4px; }
+.site-nav .nav-parent > a::after { right: 4px; }
+.nav-chevron {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 40px; margin-right: 6px; padding: 0;
+  background: none; border: 0; border-radius: 6px; cursor: pointer;
+  color: var(--text-muted-on-dark); transition: color .15s ease;
+}
+.nav-chevron svg {
+  width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .18s ease;
+}
+.nav-chevron:hover, .has-menu.is-open .nav-chevron { color: var(--brand-green); }
+.has-menu.is-open .nav-chevron svg { transform: rotate(180deg); }
+
+/* List links (higher specificity than the top-level .site-nav ul a rules) */
+.site-nav .nav-menu ul { display: block; margin: 0; }
+.site-nav .nav-menu a {
+  display: block; min-height: 0; padding: 9px 12px; border-radius: 8px;
+  font-size: .90625rem; font-weight: 500; line-height: 1.4; white-space: normal;
+  color: #DCE4EA; transition: background-color .15s ease, color .15s ease;
+}
+.site-nav .nav-menu a::after, .site-nav .nav-menu a[aria-current]::after { display: none; }
+.site-nav .nav-menu a:hover { background: rgba(255, 255, 255, .06); color: var(--brand-white); }
+.site-nav .nav-menu a[aria-current] { color: var(--brand-green); background: rgba(79, 205, 58, .08); }
+.site-nav .nav-menu a:focus-visible { outline-offset: 0; }
+.nav-group-label {
+  margin: 6px 12px 4px; font-size: .6875rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted-on-dark);
+}
+.nav-cols li { break-inside: avoid; }
+
+/* Desktop: a compact panel anchored under its parent */
+@media (min-width: 1140px) {
+  .site-nav .has-menu { position: relative; }
+  .nav-menu {
+    position: absolute; top: calc(100% + 10px); left: 0; z-index: 60;
+    min-width: 240px; max-width: 340px; width: max-content; padding: 8px;
+    background: var(--brand-navy); border: 1px solid rgba(70, 98, 109, .55); border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s;
+  }
+  .nav-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover bridge to the trigger */
+  .has-menu.is-open > .nav-menu {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity .18s ease-out, transform .18s ease-out, visibility 0s;
+  }
+  .nav-menu--right { left: auto; right: 0; }
+  .nav-menu--groups { max-width: none; }
+  .nav-menu--groups .nav-menu-inner { display: grid; grid-template-columns: auto auto; gap: 0 8px; }
+  .nav-menu--groups .nav-group + .nav-group { padding-left: 8px; border-left: 1px solid rgba(70, 98, 109, .45); }
+  .nav-cols { columns: 2; column-gap: 4px; }
+}
+
+/* Mobile drawer: the list expands in place under its parent row */
+@media (max-width: 1139px) {
+  .nav-parent > a { flex: 1; }
+  .nav-chevron { width: 48px; height: 52px; margin-right: -12px; }
+  .nav-chevron svg { width: 16px; height: 16px; }
+  .nav-menu {
+    display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows .2s ease, visibility 0s linear .2s;
+  }
+  .has-menu.is-open > .nav-menu { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .2s ease; }
+  .nav-menu-inner { overflow: hidden; min-height: 0; }
+  .nav-menu-inner > :last-child { padding-bottom: 10px; }
+  .site-nav .nav-menu li + li { border-top: 0; }
+  .site-nav .nav-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 0 0 16px; font-size: .9375rem; color: var(--text-muted-on-dark); }
+  .site-nav .nav-menu a:hover { background: none; color: var(--brand-white); }
+  .nav-group-label { margin: 10px 0 2px 16px; }
+}
+
 /* Hero */
 .hero {
   position: relative; overflow: hidden;
