@@ -1,0 +1,92 @@
+/*
+ * One Team US — Our Work overview page.
+ * Load order: ../brand/brand-colours.css, ../brand/buttons.css, ../services/services.css
+ * (base, header, hero, footer), ../services/service-page.css (section rhythm, story cards,
+ * featured-work layout, reviews), then this file. Colours come from tokens only.
+ */
+
+/* ---------- 1. Hero: dark, the Services treatment (.hero.surface-dark) ---------- */
+.hero--work .hero-columns { align-items: center; }
+.hero--work .sp-eyebrow { color: var(--brand-green); } /* forest green is too dark on navy */
+.page-services .hero--work h1 {
+  font-size: clamp(2.375rem, 4.2vw, 3.375rem); line-height: 1.08; letter-spacing: -.03em; max-width: 12em;
+}
+.hero--work .hero-copy { margin: 18px 0 32px; max-width: 52ch; color: var(--text-muted-on-dark); }
+
+/* Collage of real project screens: one large, two overlapping */
+.work-collage { position: relative; margin: 0; padding: 0 0 18% 0; }
+.work-collage img { display: block; border-radius: 14px; border: 1px solid var(--line-dark); background: var(--brand-slate); }
+.collage-main { width: 86%; margin-left: auto; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.collage-erp {
+  position: absolute; left: 0; bottom: 8%; width: 46%; aspect-ratio: 604 / 336; object-fit: cover;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .4);
+}
+.collage-phone {
+  position: absolute; right: 6%; bottom: 0; width: 24%; aspect-ratio: 480 / 700; object-fit: cover; object-position: top;
+  border-radius: 16px; box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+}
+.work-collage figcaption {
+  position: absolute; left: 0; right: 30%; bottom: -30px;
+  font-size: .8125rem; line-height: 1.4; color: var(--text-muted-on-dark);
+}
+@media (max-width: 1023px) {
+  .work-collage { max-width: 600px; margin-bottom: 28px; }
+}
+
+/* ---------- 2. Case studies ---------- */
+.work-cases { scroll-margin-top: 66px; }
+.work-cases:focus { outline: none; }
+.story-card .story-client { margin: 10px 0 0; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: var(--brand-steel); }
+.story-card--featured .story-client { margin-top: 16px; }
+
+/* ---------- 3. Portfolio: intro left, highlights right ---------- */
+.portfolio-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 96px); align-items: start; }
+.portfolio-intro .sp-intro { margin: 14px 0 0; max-width: 46ch; font-size: clamp(1rem, 1.2vw, 1.0625rem); line-height: 1.65; color: var(--text-secondary); }
+.portfolio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.industry-route { display: inline-block; padding: 10px 0; font-size: 1rem; line-height: 1.35; }
+
+.page-services .highlights-title {
+  margin-bottom: 12px; font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-steel);
+}
+.pf-list { border-top: 1px solid #D6DEE4; }
+.pf-list li { border-bottom: 1px solid #D6DEE4; }
+.pf-row {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr) 20px; align-items: center; gap: 20px;
+  padding: 18px 4px 18px 0; text-decoration: none; border-radius: 8px;
+}
+.pf-thumb { width: 132px; height: 96px; object-fit: cover; border-radius: 10px; background: #E9EEF2; border: 1px solid var(--line-light); }
+.pf-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pf-meta { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-steel); }
+.pf-name { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--brand-navy); transition: color .2s ease; }
+.pf-desc { font-size: .9375rem; line-height: 1.55; color: var(--text-secondary); }
+.pf-row:hover .pf-name { color: var(--brand-forest); }
+.pf-row:hover .row-arrow { transform: translateX(4px); }
+@media (max-width: 899px) { .portfolio-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 479px) {
+  .pf-row { grid-template-columns: minmax(0, 1fr) 20px; }
+  .pf-thumb { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+}
+
+/* ---------- 4. Feedback and recognition ---------- */
+.trust-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 6vw, 80px); align-items: start; }
+.feedback .rating-line { margin: 0 0 20px; font-size: 1.0625rem; line-height: 1.5; color: var(--text-secondary); }
+.rating-line strong { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; color: var(--brand-navy); }
+.feedback-quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.feedback-quotes .review { background: var(--surface-light); }
+.trust-link { display: inline-block; margin-top: 18px; padding: 6px 0; font-size: 1rem; line-height: 1.35; }
+
+.credentials { padding: clamp(24px, 2.6vw, 32px); border: 1px solid var(--line-light); border-radius: 16px; }
+.page-services .credentials h3 { font-size: 1.125rem; line-height: 1.35; }
+.cred-list { margin-top: 14px; border-top: 1px solid var(--line-light); }
+.cred-list li { border-bottom: 1px solid var(--line-light); }
+.cred-row { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; text-decoration: none; }
+.cred-name { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--brand-navy); }
+a.cred-row .cred-name { text-decoration: underline; text-decoration-color: rgba(3, 115, 5, .4); text-underline-offset: 4px; }
+a.cred-row:hover .cred-name { color: var(--brand-forest); text-decoration-color: currentColor; }
+.cred-note { font-size: .875rem; line-height: 1.45; color: var(--text-secondary); }
+@media (max-width: 1023px) { .trust-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { .feedback-quotes { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-row:hover .row-arrow { transform: none; }
+}
