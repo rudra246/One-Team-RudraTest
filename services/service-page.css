@@ -21,6 +21,12 @@
 .sp-head--row > div { max-width: 760px; }
 .sp-head-link { display: inline-block; padding: 4px 0; font-size: 1rem; line-height: 1.35; white-space: nowrap; } /* colour, weight, hover: .text-link */
 
+/* Small section label above a section title */
+.sp-eyebrow {
+  margin: 0 0 10px; font-size: .8125rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--brand-forest);
+}
+
 /* Shared small type */
 .sp-label {
   margin: 0 0 8px; font-size: .75rem; font-weight: 600; line-height: 1.4;
@@ -179,6 +185,32 @@
 .story-card:hover .btn-arrow { transform: translateX(3px); }
 @media (max-width: 1023px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px)  { .story-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+/* Featured work: one lead case study, two supporting (extends .story-card). Used on the homepage and Technologies page. */
+.work-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; gap: 24px; }
+.story-card--featured { grid-row: span 2; }
+.story-card--featured .story-img { aspect-ratio: 3 / 2; }
+.story-card--featured .story-body { padding: clamp(24px, 2.6vw, 32px); }
+.page-services .story-card--featured h3 { font-size: clamp(1.375rem, 2vw, 1.625rem); line-height: 1.25; }
+.work-proof { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line-light); }
+.work-proof li { font-size: .875rem; line-height: 1.45; color: var(--text-secondary); }
+.work-proof strong { display: block; font-size: 1.75rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--brand-navy); }
+
+.story-card--row { flex-direction: row; }
+.story-card--row .story-img { width: 38%; flex: none; height: auto; aspect-ratio: auto; align-self: stretch; }
+.story-card--row .story-body { padding: 20px 22px; }
+.page-services .story-card--row h3 { font-size: 1.125rem; }
+.story-card--row .story-summary { margin-top: 8px; }
+.story-card--row .story-proof { margin-top: 14px; padding-top: 12px; }
+.story-card--row .story-link { padding-top: 14px; }
+@media (max-width: 1023px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .story-card--featured { grid-row: auto; }
+}
+@media (max-width: 639px) {
+  .story-card--row { flex-direction: column; }
+  .story-card--row .story-img { width: 100%; aspect-ratio: 16 / 10; }
+}
 
 /* ---------- 10. Industries: reuses .industry-row from services.css ---------- */
 .industry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); }
