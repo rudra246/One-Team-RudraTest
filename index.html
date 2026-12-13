@@ -81,49 +81,127 @@
           </ul>
         </div>
 
-        <!-- The live homepage's dashboard illustration, rebuilt in HTML/CSS on a light frame.
-             Decorative only (aria-hidden). Its figures are mock UI values carried over from the live
-             illustration; they are not One Team metrics. Replace with a real product screenshot when one is approved. -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="dash">
-            <div class="dash-side">
-              <span class="dash-dot"></span>
-              <i></i><i class="on"></i><i></i><i></i><i></i><i></i>
-            </div>
-            <div class="dash-main">
-              <p class="dash-title">Dashboard</p>
-              <div class="dash-kpis">
-                <div class="kpi"><span class="kpi-label">Total Users</span><span class="kpi-value">12,540</span><span class="kpi-delta">+12%</span></div>
-                <div class="kpi"><span class="kpi-label">Revenue</span><span class="kpi-value">$2.8M</span><span class="kpi-delta">+8.3%</span></div>
-                <div class="kpi"><span class="kpi-label">Projects</span><span class="kpi-value">350+</span><span class="kpi-delta">+5.7%</span></div>
+        <!-- Interactive sample dashboard (HTML/CSS/SVG). The figures are illustrative interface content,
+             labelled "Sample data" in the UI; they are not One Team or client metrics.
+             Only the view buttons are exposed to assistive tech; the sample content is aria-hidden.
+             Motion: CSS (home.css); view switching and pointer parallax: home.js. -->
+        <div class="hero-visual hv-intro" data-hv>
+          <div class="hv-layer hv-layer--main">
+            <div class="hv-dash">
+              <div class="hv-side" aria-hidden="true">
+                <span class="hv-brand"></span>
+                <span class="hv-nav is-on"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span>
               </div>
-              <div class="dash-panels">
-                <div class="dash-panel dash-chart">
-                  <p class="panel-title">Performance Overview <span>Monthly</span></p>
-                  <svg viewBox="0 0 220 80" preserveAspectRatio="none">
-                    <path class="chart-fill" d="M0,60 L18,52 L34,56 L50,45 L66,49 L82,34 L98,43 L114,30 L130,41 L146,26 L164,35 L182,20 L200,27 L220,12 L220,80 L0,80 Z"/>
-                    <path class="chart-line" d="M0,60 L18,52 L34,56 L50,45 L66,49 L82,34 L98,43 L114,30 L130,41 L146,26 L164,35 L182,20 L200,27 L220,12"/>
-                  </svg>
+              <div class="hv-main">
+                <div class="hv-head" aria-hidden="true">
+                  <p class="hv-title">Operations hub</p>
+                  <span class="hv-badge">Sample data</span>
                 </div>
-                <div class="dash-panel dash-activity">
-                  <p class="panel-title">Recent Activity</p>
-                  <span class="act"><i></i><b></b><em>5.8</em></span>
-                  <span class="act"><i></i><b></b><em>+8</em></span>
-                  <span class="act"><i></i><b></b><em>12</em></span>
-                  <span class="act"><i></i><b></b><em>3.4</em></span>
+                <div class="hv-tabs is-pending" role="group" aria-label="Sample dashboard views">
+                  <button type="button" class="hv-tab" data-view="overview" aria-pressed="true">Overview</button>
+                  <button type="button" class="hv-tab" data-view="operations" aria-pressed="false">Operations</button>
+                  <button type="button" class="hv-tab" data-view="projects" aria-pressed="false">Projects</button>
+                </div>
+                <div class="hv-views" aria-hidden="true">
+                  <!-- Overview: line chart -->
+                  <div class="hv-view is-active" data-view="overview">
+                    <div class="hv-kpis">
+                      <div class="hv-kpi"><span class="hv-kpi-label">Active workflows</span><span class="hv-kpi-value">18</span><span class="hv-kpi-note">+3 this week</span></div>
+                      <div class="hv-kpi"><span class="hv-kpi-label">Open tasks</span><span class="hv-kpi-value">42</span><span class="hv-kpi-note">6 due today</span></div>
+                      <div class="hv-kpi"><span class="hv-kpi-label">Connected systems</span><span class="hv-kpi-value">6</span><span class="hv-kpi-note">ERP · CRM · Web</span></div>
+                    </div>
+                    <div class="hv-panels">
+                      <div class="hv-panel">
+                        <p class="hv-panel-title">Workflow throughput <span>30 days</span></p>
+                        <svg class="hv-chart" viewBox="0 0 240 90" preserveAspectRatio="none">
+                          <path class="hv-grid" d="M0,22.5 H240 M0,45 H240 M0,67.5 H240"/>
+                          <path class="hv-area" d="M0,70 C20,64 32,66 48,56 S78,50 96,46 S128,52 144,38 S176,30 192,32 S222,18 240,12 L240,90 L0,90 Z"/>
+                          <path class="hv-line" pathLength="1" d="M0,70 C20,64 32,66 48,56 S78,50 96,46 S128,52 144,38 S176,30 192,32 S222,18 240,12"/>
+                        </svg>
+                      </div>
+                      <div class="hv-panel hv-panel--list">
+                        <p class="hv-panel-title">Recent activity</p>
+                        <ul class="hv-acts">
+                          <li><i></i><span>Invoice synced to ERP</span><em>2m</em></li>
+                          <li><i></i><span>Order routed to warehouse</span><em>9m</em></li>
+                          <li><i></i><span>Field report submitted</span><em>18m</em></li>
+                          <li><i></i><span>Inventory updated</span><em>32m</em></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Operations: bar chart -->
+                  <div class="hv-view" data-view="operations">
+                    <div class="hv-kpis">
+                      <div class="hv-kpi"><span class="hv-kpi-label">Orders in queue</span><span class="hv-kpi-value">37</span><span class="hv-kpi-note">12 ready to ship</span></div>
+                      <div class="hv-kpi"><span class="hv-kpi-label">Avg. response</span><span class="hv-kpi-value">2.4h</span><span class="hv-kpi-note">field service</span></div>
+                      <div class="hv-kpi"><span class="hv-kpi-label">Automations</span><span class="hv-kpi-value">12</span><span class="hv-kpi-note">running now</span></div>
+                    </div>
+                    <div class="hv-panels">
+                      <div class="hv-panel">
+                        <p class="hv-panel-title">Orders by day <span>This week</span></p>
+                        <div class="hv-bars">
+                          <span style="--h: 46%"><b></b><i>Mon</i></span>
+                          <span style="--h: 62%"><b></b><i>Tue</i></span>
+                          <span style="--h: 54%"><b></b><i>Wed</i></span>
+                          <span style="--h: 78%"><b></b><i>Thu</i></span>
+                          <span style="--h: 70%"><b></b><i>Fri</i></span>
+                          <span style="--h: 34%"><b></b><i>Sat</i></span>
+                          <span style="--h: 24%"><b></b><i>Sun</i></span>
+                        </div>
+                      </div>
+                      <div class="hv-panel hv-panel--list">
+                        <p class="hv-panel-title">Live operations</p>
+                        <ul class="hv-acts">
+                          <li><i></i><span>Route planned, 6 stops</span><em>now</em></li>
+                          <li><i></i><span>Technician checked in</span><em>4m</em></li>
+                          <li><i></i><span>Low-stock alert cleared</span><em>11m</em></li>
+                          <li><i></i><span>Quote approved on iPad</span><em>25m</em></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Projects: progress bars -->
+                  <div class="hv-view" data-view="projects">
+                    <div class="hv-kpis">
+                      <div class="hv-kpi"><span class="hv-kpi-label">Current sprint</span><span class="hv-kpi-value">14</span><span class="hv-kpi-note">week 2 of 2</span></div>
+                      <div class="hv-kpi"><span class="hv-kpi-label">Stories done</span><span class="hv-kpi-value">23/30</span><span class="hv-kpi-note">this sprint</span></div>
+                      <div class="hv-kpi"><span class="hv-kpi-label">Next demo</span><span class="hv-kpi-value">Thu</span><span class="hv-kpi-note">weekly review</span></div>
+                    </div>
+                    <div class="hv-panels">
+                      <div class="hv-panel">
+                        <p class="hv-panel-title">Release progress <span>v2.4</span></p>
+                        <ul class="hv-progress">
+                          <li style="--p: 1"><span>Discovery</span><b><i></i></b></li>
+                          <li style="--p: 1"><span>Design</span><b><i></i></b></li>
+                          <li style="--p: .72"><span>Build</span><b><i></i></b></li>
+                          <li style="--p: .25"><span>QA</span><b><i></i></b></li>
+                        </ul>
+                      </div>
+                      <div class="hv-panel hv-panel--list">
+                        <p class="hv-panel-title">Sprint updates</p>
+                        <ul class="hv-acts">
+                          <li><i></i><span>Staging build deployed</span><em>1h</em></li>
+                          <li><i></i><span>Design review approved</span><em>3h</em></li>
+                          <li><i></i><span>Demo booked for Thursday</span><em>5h</em></li>
+                          <li><i></i><span>Test plan updated</span><em>1d</em></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="phone">
-            <p class="phone-title">Project Status</p>
-            <span class="donut"><span>75%</span></span>
-            <p class="phone-status">On Track</p>
-            <p class="phone-meta">5 of 8 milestones</p>
-            <p class="phone-title phone-title--sub">Team Collaboration</p>
-            <span class="act"><i></i><b></b></span>
-            <span class="act"><i></i><b></b></span>
-            <span class="act"><i></i><b></b></span>
+            <div class="hv-layer hv-layer--float" aria-hidden="true">
+              <div class="hv-float">
+                <div class="hv-status">
+                  <p class="hv-status-title">Delivery status</p>
+                  <span class="hv-donut"><span>75%</span></span>
+                  <p class="hv-status-state"><i class="hv-pulse"></i>On track</p>
+                  <p class="hv-status-meta">5 of 8 milestones</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -698,5 +776,6 @@
   </div>
 
   <script src="services/site.js" defer></script>
+  <script src="home.js" defer></script>
 </body>
 </html>
