@@ -412,6 +412,7 @@ body.page-services {
     radial-gradient(ellipse 40% 60% at 100% 0%, rgba(70, 98, 109, .20), transparent 70%),
     radial-gradient(ellipse 30% 45% at 100% 0%, rgba(79, 205, 58, .05), transparent 70%),
     linear-gradient(180deg, var(--brand-navy) 0%, #021431 100%);
+  background-color: var(--brand-navy); /* solid fallback under the gradients (also what contrast checkers measure against) */
 }
 .footer-grid {
   display: grid; gap: 48px 32px;
