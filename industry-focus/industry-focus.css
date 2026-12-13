@@ -7,7 +7,6 @@
 
 /* ---------- 1. Hero: dark, the Services / Technologies treatment (.hero.surface-dark from services.css) ---------- */
 .hero--ind .hero-columns { align-items: center; }
-.hero--ind .sp-eyebrow { color: var(--brand-green); } /* forest green is too dark on navy */
 .page-services .hero--ind h1 {
   font-size: clamp(2.375rem, 4.2vw, 3.375rem); line-height: 1.08; letter-spacing: -.03em; max-width: 12em;
 }
