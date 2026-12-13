@@ -5,54 +5,59 @@
  * (section rhythm, reasons, story cards), then this file. Colours come from tokens only.
  */
 
-/* ---------- 1. Hero ---------- */
-/* Same top spacing as the other heroes, so the breadcrumb sits in the same place on every page */
-.page-industries .hero--light { padding-top: clamp(32px, 4vw, 56px); }
-.page-industries .hero--light .hero-copy { margin-top: 18px; }
+/* ---------- 1. Hero: dark, the Services / Technologies treatment (.hero.surface-dark from services.css) ---------- */
+.hero--ind .hero-columns { align-items: center; }
+.hero--ind .sp-eyebrow { color: var(--brand-green); } /* forest green is too dark on navy */
+.page-services .hero--ind h1 {
+  font-size: clamp(2.375rem, 4.2vw, 3.375rem); line-height: 1.08; letter-spacing: -.03em; max-width: 12em;
+}
+.hero--ind .hero-copy { margin: 18px 0 32px; max-width: 54ch; color: var(--text-muted-on-dark); }
 
-/* Industry map: a light index of the sections below; each row jumps to its group */
+/* Industry map: an index of the sections below; each row jumps to its group */
 .ind-map {
   padding: clamp(20px, 2.4vw, 28px);
-  background: var(--brand-white); border: 1px solid var(--line-light); border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(1, 15, 40, .04), 0 24px 56px rgba(1, 15, 40, .08);
+  background: linear-gradient(180deg, rgba(38, 55, 70, .72), rgba(38, 55, 70, .45));
+  border: 1px solid var(--line-dark); border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
 }
 .ind-map p { margin: 0; }
-.map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 14px; border-bottom: 1px solid var(--line-light); }
-.map-title { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--brand-navy); }
-.map-meta { font-size: .8125rem; line-height: 1.4; color: var(--text-secondary); }
+.map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 14px; border-bottom: 1px solid var(--line-dark); }
+.map-title { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--text-on-dark); }
+.map-meta { font-size: .8125rem; line-height: 1.4; color: var(--text-muted-on-dark); }
 .map-list { list-style: none; margin: 0; padding: 6px 0 0; }
 .map-list > li { position: relative; padding: 4px 0 8px; }
 .map-list > li:not(:last-child)::before { /* connector between nodes */
-  content: ""; position: absolute; left: 21px; top: 30px; bottom: -12px; width: 1px; background: #C9D3DA;
+  content: ""; position: absolute; left: 21px; top: 30px; bottom: -12px; width: 1px;
+  background: linear-gradient(180deg, rgba(79, 205, 58, .55), rgba(196, 208, 217, .18));
 }
 .map-row {
   display: grid; grid-template-columns: 18px minmax(0, 1fr) 20px; align-items: center; gap: 14px;
   min-height: 46px; padding: 6px 12px; border: 1px solid transparent; border-radius: 12px;
-  text-decoration: none; color: var(--brand-navy);
+  text-decoration: none; color: var(--text-on-dark);
   transition: background-color .2s ease, border-color .2s ease;
 }
 .map-node {
   position: relative; z-index: 1; width: 12px; height: 12px; margin-left: 3px; border-radius: 50%;
-  background: var(--brand-white); border: 2px solid var(--brand-forest); transition: background-color .2s ease;
+  background: var(--brand-navy); border: 2px solid var(--brand-green); transition: background-color .2s ease;
 }
 .map-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .map-name { font-size: .9375rem; font-weight: 600; line-height: 1.35; }
 .map-count {
   flex: none; min-width: 22px; padding: 0 7px; font-size: .75rem; font-weight: 600; line-height: 20px; text-align: center;
-  color: var(--text-secondary); background: var(--surface-light); border-radius: 999px;
+  color: var(--text-on-dark); background: rgba(255, 255, 255, .08); border-radius: 999px;
 }
 .map-arrow {
-  width: 18px; height: 18px; fill: none; stroke: var(--brand-forest); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-  opacity: .6; transition: transform .2s ease, opacity .2s ease;
+  width: 18px; height: 18px; fill: none; stroke: var(--brand-green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .7; transition: transform .2s ease, opacity .2s ease;
 }
-.map-row:hover, .map-row:focus-visible { background: rgba(79, 205, 58, .08); border-color: rgba(3, 115, 5, .28); }
-.map-row:hover .map-node, .map-row:focus-visible .map-node { background: var(--brand-forest); }
+.map-row:hover, .map-row:focus-visible { background: rgba(79, 205, 58, .08); border-color: rgba(79, 205, 58, .35); }
+.map-row:hover .map-node, .map-row:focus-visible .map-node { background: var(--brand-green); }
 .map-row:hover .map-arrow, .map-row:focus-visible .map-arrow { opacity: 1; transform: translateX(3px); }
 .map-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .map-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 2px 12px 0 44px; list-style: none; }
 .map-chips li {
-  padding: 3px 10px; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: var(--text-body);
-  background: var(--surface-light); border: 1px solid var(--line-light); border-radius: 999px;
+  padding: 3px 10px; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: #DCE4EA;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(196, 208, 217, .18); border-radius: 999px;
 }
 @media (max-width: 1023px) { .ind-map { max-width: 620px; } }
 @media (max-width: 479px) { .map-chips { padding-left: 12px; } .map-list > li:not(:last-child)::before { display: none; } }
