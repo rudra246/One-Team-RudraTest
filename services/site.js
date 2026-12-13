@@ -1,4 +1,4 @@
-/* One Team US — shared page behaviour: mobile menu, navbar dropdowns, footer newsletter, FAQ accordion.
+/* One Team US — shared page behaviour: mobile menu, navbar dropdowns, scroll progress, footer newsletter, FAQ accordion.
    Each block is skipped when its markup is not on the page. */
 
 (function () {
@@ -241,6 +241,44 @@
   });
   var onChange = function () { closeAll(); };
   if (desktop.addEventListener) desktop.addEventListener('change', onChange); else desktop.addListener(onChange);
+})();
+
+/* Scroll progress: one slim bar under the sticky header on every page.
+   Decorative for assistive tech (the scrollbar already conveys position); no announcements.
+   Passive scroll listener + one requestAnimationFrame per frame; the page height is re-read
+   only when the document resizes (images, fonts, FAQ answers opening). */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<span class="scroll-progress-fill"></span>';
+  header.insertBefore(bar, header.firstChild); // first child: the drawer and dropdowns paint above it
+
+  var doc = document.documentElement;
+  var range = 0, frame = null, asked = 0;
+  function measure() { range = doc.scrollHeight - window.innerHeight; }
+  function paint() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = null;
+    if (range <= 1) { bar.setAttribute('data-empty', ''); bar.style.setProperty('--progress', 0); return; }
+    bar.removeAttribute('data-empty');
+    var p = Math.min(1, Math.max(0, window.scrollY / range));
+    bar.style.setProperty('--progress', p.toFixed(4));
+  }
+  function schedule() {
+    if (!frame) { asked = Date.now(); frame = requestAnimationFrame(paint); }
+    else if (Date.now() - asked > 100) paint(); // a frame was requested but never ran (e.g. throttled tab): update now
+  }
+  function remeasure() { measure(); schedule(); }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', remeasure, { passive: true });
+  window.addEventListener('load', remeasure);           // images and fonts settled
+  window.addEventListener('pageshow', remeasure);       // back/forward cache restores the scroll position
+  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
+  remeasure();
 })();
 
 (function () {

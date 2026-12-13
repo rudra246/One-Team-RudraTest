@@ -129,6 +129,24 @@ body.page-services {
   .nav-cta .btn { min-height: var(--btn-h-default); } /* full-size tap targets in the mobile menu */
 }
 
+/* Scroll progress (built by site.js): attached to the sticky header's bottom edge, so it moves
+   with the header and takes no layout space. Fill: brand green; track: Dark Slate
+   (5.9:1 against the fill, 12:1 against white, still distinct from the navy heroes).
+   Painted below the header's dropdowns and the mobile drawer. */
+.scroll-progress {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 0;
+  height: 4px; margin-top: 1px; /* just under the header's 1px border */
+  background: var(--brand-slate); pointer-events: none;
+  transition: opacity .2s ease;
+}
+.scroll-progress[data-empty] { opacity: 0; } /* hidden when the page has nothing to scroll */
+.scroll-progress-fill {
+  display: block; height: 100%; width: 100%;
+  background: var(--brand-green);
+  transform: scaleX(var(--progress, 0)); transform-origin: left center;
+}
+@media (max-width: 767px) { .scroll-progress { height: 3px; } }
+
 /* Navbar dropdowns (built by site.js): text-only lists, no descriptions, icons or promos.
    The parent link keeps its destination; the chevron button opens the list. */
 .nav-parent { display: flex; align-items: center; }
