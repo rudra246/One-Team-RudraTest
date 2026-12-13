@@ -1,0 +1,140 @@
+/*
+ * One Team US — Industry Focus overview page.
+ * Load order: ../brand/brand-colours.css, ../brand/buttons.css, ../services/services.css
+ * (base, header, light hero, industry rows, footer), ../services/service-page.css
+ * (section rhythm, reasons, story cards), then this file. Colours come from tokens only.
+ */
+
+/* ---------- 1. Hero ---------- */
+/* Same top spacing as the other heroes, so the breadcrumb sits in the same place on every page */
+.page-industries .hero--light { padding-top: clamp(32px, 4vw, 56px); }
+.page-industries .hero--light .hero-copy { margin-top: 18px; }
+
+/* Industry map: a light index of the sections below; each row jumps to its group */
+.ind-map {
+  padding: clamp(20px, 2.4vw, 28px);
+  background: var(--brand-white); border: 1px solid var(--line-light); border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(1, 15, 40, .04), 0 24px 56px rgba(1, 15, 40, .08);
+}
+.ind-map p { margin: 0; }
+.map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 4px 14px; border-bottom: 1px solid var(--line-light); }
+.map-title { font-size: 1rem; font-weight: 600; line-height: 1.35; color: var(--brand-navy); }
+.map-meta { font-size: .8125rem; line-height: 1.4; color: var(--text-secondary); }
+.map-list { list-style: none; margin: 0; padding: 6px 0 0; }
+.map-list > li { position: relative; padding: 4px 0 8px; }
+.map-list > li:not(:last-child)::before { /* connector between nodes */
+  content: ""; position: absolute; left: 21px; top: 30px; bottom: -12px; width: 1px; background: #C9D3DA;
+}
+.map-row {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) 20px; align-items: center; gap: 14px;
+  min-height: 46px; padding: 6px 12px; border: 1px solid transparent; border-radius: 12px;
+  text-decoration: none; color: var(--brand-navy);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.map-node {
+  position: relative; z-index: 1; width: 12px; height: 12px; margin-left: 3px; border-radius: 50%;
+  background: var(--brand-white); border: 2px solid var(--brand-forest); transition: background-color .2s ease;
+}
+.map-text { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.map-name { font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+.map-count {
+  flex: none; min-width: 22px; padding: 0 7px; font-size: .75rem; font-weight: 600; line-height: 20px; text-align: center;
+  color: var(--text-secondary); background: var(--surface-light); border-radius: 999px;
+}
+.map-arrow {
+  width: 18px; height: 18px; fill: none; stroke: var(--brand-forest); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  opacity: .6; transition: transform .2s ease, opacity .2s ease;
+}
+.map-row:hover, .map-row:focus-visible { background: rgba(79, 205, 58, .08); border-color: rgba(3, 115, 5, .28); }
+.map-row:hover .map-node, .map-row:focus-visible .map-node { background: var(--brand-forest); }
+.map-row:hover .map-arrow, .map-row:focus-visible .map-arrow { opacity: 1; transform: translateX(3px); }
+.map-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.map-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 2px 12px 0 44px; list-style: none; }
+.map-chips li {
+  padding: 3px 10px; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: var(--text-body);
+  background: var(--surface-light); border: 1px solid var(--line-light); border-radius: 999px;
+}
+@media (max-width: 1023px) { .ind-map { max-width: 620px; } }
+@media (max-width: 479px) { .map-chips { padding-left: 12px; } .map-list > li:not(:last-child)::before { display: none; } }
+
+/* Jump targets land below the sticky header; the group you opened is marked */
+.key-industries, .all-industries, .dir-group { scroll-margin-top: 90px; }
+.key-industries:focus, .all-industries:focus, .dir-group:focus { outline: none; }
+.dir-group:target .industry-list { border-top: 2px solid var(--brand-forest); }
+
+/* ---------- 2. Key industries ---------- */
+.feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.feat-card {
+  position: relative; display: flex; flex-direction: column;
+  padding: clamp(24px, 2.6vw, 32px);
+  background: var(--brand-white); border: 1px solid var(--line-light); border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(1, 15, 40, .04), 0 8px 24px rgba(1, 15, 40, .05);
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.feat-card:hover { transform: translateY(-2px); border-color: #D3DCE3; box-shadow: 0 2px 4px rgba(1, 15, 40, .05), 0 16px 36px rgba(1, 15, 40, .09); }
+.feat-card:focus-within { box-shadow: 0 0 0 3px var(--focus-ring); }
+.feat-icon { width: 64px; height: 64px; }
+.page-services .feat-card h3 { margin-top: 20px; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.015em; }
+.feat-card .feat-desc { margin: 10px 0 0; font-size: .9375rem; line-height: 1.6; color: var(--text-secondary); }
+.feat-card .feat-label {
+  margin: 20px 0 8px; padding-top: 16px; border-top: 1px solid var(--line-light);
+  font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-steel);
+}
+.feat-themes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.feat-themes li {
+  padding: 4px 10px; font-size: .8125rem; font-weight: 500; line-height: 1.4; color: var(--text-body);
+  background: var(--surface-light); border: 1px solid var(--line-light); border-radius: 999px;
+}
+.feat-link { margin-top: auto; align-self: flex-start; font-size: .9375rem; line-height: 1.35; } /* colour, weight, hover: .text-link */
+.feat-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole card clickable, one link */
+.feat-link:focus-visible { outline: none; }
+.feat-card:hover .feat-link { color: var(--text-link-hover); }
+.feat-card:hover .btn-arrow { transform: translateX(3px); }
+/* Tablet: one card per row, icon beside the text (no orphaned third card) */
+@media (max-width: 1023px) {
+  .feat-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .feat-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 24px; align-content: start; }
+  .feat-card > :not(.feat-icon) { grid-column: 2; }
+  .feat-icon { grid-row: 1 / span 6; }
+  .page-services .feat-card h3 { margin-top: 0; }
+  .feat-link { justify-self: start; }
+}
+@media (max-width: 559px) {
+  .feat-card { display: flex; }
+  .page-services .feat-card h3 { margin-top: 16px; }
+  .feat-icon { width: 56px; height: 56px; }
+}
+
+/* ---------- 3. Principles: four across on wide screens (extends .reason-grid) ---------- */
+@media (min-width: 1024px) { .reason-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- 4. All industries: four groups of ruled rows (reuses .industry-list / .industry-row) ---------- */
+.dir-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(32px, 5vw, 72px); }
+.page-services .dir-group h3 { font-size: 1.125rem; line-height: 1.35; letter-spacing: -.01em; }
+.dir-group .industry-list { margin-top: 12px; border-top-color: #D6DEE4; }
+.dir-group .industry-list li { border-bottom-color: #D6DEE4; }
+@media (max-width: 767px) { .dir-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+
+/* ---------- 5. How the technology comes together ---------- */
+.apply-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 96px); align-items: start; }
+.apply-head { position: sticky; top: 106px; margin-bottom: 0; }
+.apply-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 20px 0 0; }
+.apply-links a { display: inline-block; padding: 10px 0; font-size: 1rem; line-height: 1.35; }
+.apply-list { border-top: 1px solid #D6DEE4; }
+.apply-item {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 6px 32px;
+  padding: 22px 0; border-bottom: 1px solid #D6DEE4;
+}
+.page-services .apply-item h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -.01em; }
+.apply-item p { margin: 0; font-size: .9375rem; line-height: 1.6; color: var(--text-secondary); }
+.apply-item p span { display: block; margin-bottom: 2px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-steel); }
+@media (max-width: 899px) {
+  .apply-layout { grid-template-columns: minmax(0, 1fr); }
+  .apply-head { position: static; }
+}
+@media (max-width: 639px) { .apply-item { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .feat-card:hover { transform: none; }
+  .feat-card:hover .btn-arrow, .map-row:hover .map-arrow, .map-row:focus-visible .map-arrow { transform: none; }
+}
