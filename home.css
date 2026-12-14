@@ -464,7 +464,6 @@
 .hv-dash--ops .hv-bars { height: 12em; }
 
 /* ----- AI insights: header with the mark, a feature visual and an insight column per mode ----- */
-.hv-dash--ai, .hv-dash--cloud { grid-template-columns: minmax(0, 1fr); }
 .hv-split { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: .7em; }
 .hv-aside { display: grid; gap: .7em; align-content: start; min-width: 0; }
 .hv-chart--tall { height: 13.5em; }
