@@ -65,35 +65,11 @@
 
   <main id="main">
     <!-- 1. Hero (light theme) -->
-    <section class="hero hero--light" aria-labelledby="hero-title">
-      <!-- Background: a light content side and a dark visual stage behind the dashboard (desktop),
-           with the interactive grid, workflow paths and nodes inside the stage. Decorative, behind the
-           content, never intercepts input. Static CSS/SVG; services/site.js adds the desktop spotlight. -->
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hb-grid"></div>
-        <div class="hb-edge"></div>
-        <div class="hb-stage">
-          <div class="hb-glow"></div>
-          <div class="hb-grid hb-grid--dark"></div>
-          <div class="hb-grid hb-grid--lit"></div>
-          <svg class="hb-flow" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <path class="hb-path" data-path="top" d="M720 96 C820 60 900 120 1010 104 S1200 52 1300 78 S1420 120 1480 104"/>
-            <path class="hb-path" data-path="right" d="M1390 180 C1420 240 1360 320 1400 400 S1440 500 1410 560 S1380 640 1430 700"/>
-            <path class="hb-path" data-path="bottom" d="M640 704 C760 704 820 622 940 622 S1110 678 1220 662 S1380 602 1480 608"/>
-            <circle class="hb-node" data-path="top" cx="1010" cy="104" r="3.5"/>
-            <circle class="hb-node hb-node--breathe" data-path="top" cx="1300" cy="78" r="3.5"/>
-            <circle class="hb-node" data-path="right" cx="1390" cy="180" r="3.5"/>
-            <circle class="hb-node" data-path="right" cx="1400" cy="400" r="3.5"/>
-            <circle class="hb-node hb-node--breathe" data-path="bottom" cx="940" cy="622" r="3.5"/>
-            <circle class="hb-node" data-path="bottom" cx="1220" cy="662" r="3.5"/>
-          </svg>
-        </div>
-      </div>
-      <div class="container hero-columns">
-        <div class="hero-text">
+    <section class="hero hero--light hero--showcase" aria-labelledby="hero-title">
+      <div class="container hero-intro">
           <h1 id="hero-title">Your Build Partner for Digital Operations</h1>
           <p class="hero-sub">AI Products, Custom Apps, Modern Platforms</p>
-          <p class="hero-copy">Whether you need intelligent automation, a customer-facing product, or a full platform refresh, we design, implement, and ship with measurable delivery for mid-market and enterprise teams.</p>
+          <p class="hero-copy">Whether you need intelligent automation, a customer-facing product, or a full platform refresh, we design, implement, and ship with measurable delivery for mid&#8209;market and enterprise teams.</p>
           <div class="btn-group btn-group--stack-mobile">
             <a class="btn btn--primary" href="https://www.oneteam.us/company/contact-us/">Start Your Project <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn--secondary" href="services/index.html">Explore Our Services</a>
@@ -102,129 +78,364 @@
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>WBENC &amp; MMSDC certified</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Troy, Michigan, since 2010</li>
           </ul>
-        </div>
+      </div>
 
-        <!-- Interactive sample dashboard (HTML/CSS/SVG). The figures are illustrative interface content,
-             labelled "Sample data" in the UI; they are not One Team or client metrics.
-             Only the view buttons are exposed to assistive tech; the sample content is aria-hidden.
-             Motion: CSS (home.css); view switching and pointer parallax: home.js. -->
-        <div class="hero-visual hv-intro" data-hv>
-          <div class="hv-layer hv-layer--main">
-            <div class="hv-dash">
-              <div class="hv-side" aria-hidden="true">
+      <!-- Capability showcase: three interactive sample interfaces in a perspective carousel on a dark stage.
+           All figures are illustrative interface content, labelled "Sample data"; they are not One Team or client
+           metrics and the interfaces are not live products. Carousel and view switching: home.js. Styles: home.css. -->
+      <div class="hero-showcase surface-dark">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hb-glow"></div>
+          <div class="hb-grid hb-grid--dark"></div>
+          <div class="hb-grid hb-grid--lit"></div>
+          <svg class="hb-flow" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <path class="hb-path" data-path="left" d="M-20 150 C60 170 150 220 150 300 S80 440 90 520 S170 660 280 700"/>
+            <path class="hb-path" data-path="right" d="M1460 130 C1380 160 1290 220 1290 320 S1360 450 1350 520 S1270 660 1160 700"/>
+            <path class="hb-path" data-path="base" d="M280 700 C400 676 460 664 520 676 S760 712 920 684 S1080 672 1160 700"/>
+            <circle class="hb-node" data-path="left" cx="150" cy="300" r="3.5"/>
+            <circle class="hb-node hb-node--breathe" data-path="left" cx="90" cy="520" r="3.5"/>
+            <circle class="hb-node" data-path="right" cx="1290" cy="320" r="3.5"/>
+            <circle class="hb-node hb-node--breathe" data-path="right" cx="1350" cy="520" r="3.5"/>
+            <circle class="hb-node" data-path="base" cx="520" cy="676" r="3.5"/>
+            <circle class="hb-node" data-path="base" cx="920" cy="684" r="3.5"/>
+          </svg>
+        </div>
+        <div class="container">
+          <div class="cap-carousel" data-cap-carousel role="region" aria-roledescription="carousel" aria-label="One Team capabilities">
+            <div class="cap-stage">
+          <div class="cap-card" data-pos="left" role="group" aria-roledescription="slide" aria-label="AI &amp; Machine Learning, 1 of 3" tabindex="-1"
+               data-title="AI &amp; Machine Learning" data-desc="AI chatbots, predictive analytics and computer vision" data-href="https://www.oneteam.us/services/ai-machine-learning/" data-link="Explore AI &amp; Machine Learning">
+            <button type="button" class="cap-select" aria-label="Show AI &amp; Machine Learning" hidden></button>
+            <div class="hero-visual hv-intro" data-hv inert>
+              <div class="hv-layer hv-layer--main">
+                <div class="hv-dash">
+                  <div class="hv-side" aria-hidden="true">
                 <span class="hv-brand"><img src="images/brand/one-team-mark-96.png" alt="" width="96" height="94" decoding="async"></span>
                 <span class="hv-nav is-on"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span>
               </div>
-              <div class="hv-main">
-                <div class="hv-head" aria-hidden="true">
-                  <p class="hv-title">Operations hub</p>
-                  <span class="hv-badge">Sample data</span>
-                </div>
-                <div class="hv-tabs is-pending" role="group" aria-label="Sample dashboard views">
-                  <button type="button" class="hv-tab" data-view="overview" aria-pressed="true">Overview</button>
-                  <button type="button" class="hv-tab" data-view="operations" aria-pressed="false">Operations</button>
-                  <button type="button" class="hv-tab" data-view="projects" aria-pressed="false">Projects</button>
-                </div>
-                <div class="hv-views" aria-hidden="true">
-                  <!-- Overview: line chart -->
-                  <div class="hv-view is-active" data-view="overview">
-                    <div class="hv-kpis">
-                      <div class="hv-kpi"><span class="hv-kpi-label">Active workflows</span><span class="hv-kpi-value">18</span><span class="hv-kpi-note">+3 this week</span></div>
-                      <div class="hv-kpi"><span class="hv-kpi-label">Open tasks</span><span class="hv-kpi-value">42</span><span class="hv-kpi-note">6 due today</span></div>
-                      <div class="hv-kpi"><span class="hv-kpi-label">Connected systems</span><span class="hv-kpi-value">6</span><span class="hv-kpi-note">ERP · CRM · Web</span></div>
+                  <div class="hv-main">
+                    <div class="hv-head" aria-hidden="true">
+                      <p class="hv-title">AI insights</p>
+                      <span class="hv-badge">Sample data</span>
                     </div>
-                    <div class="hv-panels">
-                      <div class="hv-panel">
-                        <p class="hv-panel-title">Workflow throughput <span>30 days</span></p>
-                        <svg class="hv-chart" viewBox="0 0 240 90" preserveAspectRatio="none">
-                          <path class="hv-grid" d="M0,22.5 H240 M0,45 H240 M0,67.5 H240"/>
-                          <path class="hv-area" d="M0,70 C20,64 32,66 48,56 S78,50 96,46 S128,52 144,38 S176,30 192,32 S222,18 240,12 L240,90 L0,90 Z"/>
-                          <path class="hv-line" pathLength="1" d="M0,70 C20,64 32,66 48,56 S78,50 96,46 S128,52 144,38 S176,30 192,32 S222,18 240,12"/>
-                        </svg>
-                      </div>
-                      <div class="hv-panel hv-panel--list">
-                        <p class="hv-panel-title">Recent activity</p>
-                        <ul class="hv-acts">
-                          <li><i></i><span>Invoice synced to ERP</span><em>2m</em></li>
-                          <li><i></i><span>Order routed to warehouse</span><em>9m</em></li>
-                          <li><i></i><span>Field report submitted</span><em>18m</em></li>
-                          <li><i></i><span>Inventory updated</span><em>32m</em></li>
-                        </ul>
-                      </div>
+                    <div class="hv-tabs is-pending" role="group" aria-label="Sample AI views">
+                    <button type="button" class="hv-tab" data-view="predict" aria-pressed="true">Predictive</button>
+                    <button type="button" class="hv-tab" data-view="chat" aria-pressed="false">Chatbot</button>
+                    <button type="button" class="hv-tab" data-view="vision" aria-pressed="false">Vision</button>
                     </div>
-                  </div>
-                  <!-- Operations: bar chart -->
-                  <div class="hv-view" data-view="operations">
-                    <div class="hv-kpis">
-                      <div class="hv-kpi"><span class="hv-kpi-label">Orders in queue</span><span class="hv-kpi-value">37</span><span class="hv-kpi-note">12 ready to ship</span></div>
-                      <div class="hv-kpi"><span class="hv-kpi-label">Avg. response</span><span class="hv-kpi-value">2.4h</span><span class="hv-kpi-note">field service</span></div>
-                      <div class="hv-kpi"><span class="hv-kpi-label">Automations</span><span class="hv-kpi-value">12</span><span class="hv-kpi-note">running now</span></div>
-                    </div>
-                    <div class="hv-panels">
-                      <div class="hv-panel">
-                        <p class="hv-panel-title">Orders by day <span>This week</span></p>
-                        <div class="hv-bars">
-                          <span style="--h: 46%"><b></b><i>Mon</i></span>
-                          <span style="--h: 62%"><b></b><i>Tue</i></span>
-                          <span style="--h: 54%"><b></b><i>Wed</i></span>
-                          <span style="--h: 78%"><b></b><i>Thu</i></span>
-                          <span style="--h: 70%"><b></b><i>Fri</i></span>
-                          <span style="--h: 34%"><b></b><i>Sat</i></span>
-                          <span style="--h: 24%"><b></b><i>Sun</i></span>
+                    <div class="hv-views" aria-hidden="true">
+                      <div class="hv-view is-active" data-view="predict">
+                        <div class="hv-kpis">
+                          <div class="hv-kpi"><span class="hv-kpi-label">Forecast horizon</span><span class="hv-kpi-value">30 days</span><span class="hv-kpi-note">rolling</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Data sources</span><span class="hv-kpi-value">4</span><span class="hv-kpi-note">ERP · CRM · Web</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Model status</span><span class="hv-kpi-value">Ready</span><span class="hv-kpi-note">retrained 2d ago</span></div>
+                        </div>
+                        <div class="hv-panels">
+                          <div class="hv-panel">
+                            <p class="hv-panel-title">Demand forecast <span>Actual · forecast</span></p>
+                            <svg class="hv-chart" viewBox="0 0 240 90" preserveAspectRatio="none">
+                              <path class="hv-grid" d="M0,22.5 H240 M0,45 H240 M0,67.5 H240"/>
+                              <path class="hv-area" d="M0,66 C18,62 30,64 44,54 S70,46 86,48 S112,36 130,38 S150,30 156,28 L156,90 L0,90 Z"/>
+                              <path class="hv-line" pathLength="1" d="M0,66 C18,62 30,64 44,54 S70,46 86,48 S112,36 130,38 S150,30 156,28"/>
+                              <path class="hv-forecast" d="M156,28 C176,24 192,30 208,20 S232,14 240,10"/>
+                              <path class="hv-divider" d="M156,6 V90"/>
+                            </svg>
+                          </div>
+                          <div class="hv-panel hv-panel--list">
+                            <p class="hv-panel-title">Suggested actions</p>
+                            <ul class="hv-acts">
+                              <li><i></i><span>Reorder fast-moving stock</span><em>high</em></li>
+                              <li><i></i><span>Add a Tuesday shift</span><em>med</em></li>
+                              <li><i></i><span>Review slow-moving items</span><em>med</em></li>
+                              <li><i></i><span>Check late supplier</span><em>low</em></li>
+                            </ul>
+                          </div>
                         </div>
                       </div>
-                      <div class="hv-panel hv-panel--list">
-                        <p class="hv-panel-title">Live operations</p>
-                        <ul class="hv-acts">
-                          <li><i></i><span>Route planned, 6 stops</span><em>now</em></li>
-                          <li><i></i><span>Technician checked in</span><em>4m</em></li>
-                          <li><i></i><span>Low-stock alert cleared</span><em>11m</em></li>
-                          <li><i></i><span>Quote approved on iPad</span><em>25m</em></li>
-                        </ul>
+                      <div class="hv-view" data-view="chat">
+                        <div class="hv-kpis">
+                          <div class="hv-kpi"><span class="hv-kpi-label">Conversations</span><span class="hv-kpi-value">128</span><span class="hv-kpi-note">today</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Hand-offs</span><span class="hv-kpi-value">9</span><span class="hv-kpi-note">to an agent</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Avg. reply</span><span class="hv-kpi-value">3s</span><span class="hv-kpi-note">web and SMS</span></div>
+                        </div>
+                        <div class="hv-panels">
+                          <div class="hv-panel">
+                            <p class="hv-panel-title">Live conversation <span>Web chat</span></p>
+                            <ul class="hv-chat">
+                              <li class="is-user">Where is my order 4812?</li>
+                              <li>It ships Thursday. Want tracking by email?</li>
+                              <li class="is-user">Yes, please.</li>
+                              <li>Done. Check your inbox.</li>
+                            </ul>
+                          </div>
+                          <div class="hv-panel hv-panel--list">
+                            <p class="hv-panel-title">Top intents</p>
+                            <ul class="hv-progress">
+                              <li style="--p: .86"><span>Order status</span><b><i></i></b></li>
+                              <li style="--p: .58"><span>Returns</span><b><i></i></b></li>
+                              <li style="--p: .41"><span>Billing</span><b><i></i></b></li>
+                              <li style="--p: .22"><span>Store hours</span><b><i></i></b></li>
+                            </ul>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                  <!-- Projects: progress bars -->
-                  <div class="hv-view" data-view="projects">
-                    <div class="hv-kpis">
-                      <div class="hv-kpi"><span class="hv-kpi-label">Current sprint</span><span class="hv-kpi-value">14</span><span class="hv-kpi-note">week 2 of 2</span></div>
-                      <div class="hv-kpi"><span class="hv-kpi-label">Stories done</span><span class="hv-kpi-value">23/30</span><span class="hv-kpi-note">this sprint</span></div>
-                      <div class="hv-kpi"><span class="hv-kpi-label">Next demo</span><span class="hv-kpi-value">Thu</span><span class="hv-kpi-note">weekly review</span></div>
-                    </div>
-                    <div class="hv-panels">
-                      <div class="hv-panel">
-                        <p class="hv-panel-title">Release progress <span>v2.4</span></p>
-                        <ul class="hv-progress">
-                          <li style="--p: 1"><span>Discovery</span><b><i></i></b></li>
-                          <li style="--p: 1"><span>Design</span><b><i></i></b></li>
-                          <li style="--p: .72"><span>Build</span><b><i></i></b></li>
-                          <li style="--p: .25"><span>QA</span><b><i></i></b></li>
-                        </ul>
-                      </div>
-                      <div class="hv-panel hv-panel--list">
-                        <p class="hv-panel-title">Sprint updates</p>
-                        <ul class="hv-acts">
-                          <li><i></i><span>Staging build deployed</span><em>1h</em></li>
-                          <li><i></i><span>Design review approved</span><em>3h</em></li>
-                          <li><i></i><span>Demo booked for Thursday</span><em>5h</em></li>
-                          <li><i></i><span>Test plan updated</span><em>1d</em></li>
-                        </ul>
+                      <div class="hv-view" data-view="vision">
+                        <div class="hv-kpis">
+                          <div class="hv-kpi"><span class="hv-kpi-label">Images checked</span><span class="hv-kpi-value">1,240</span><span class="hv-kpi-note">this shift</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Flagged</span><span class="hv-kpi-value">18</span><span class="hv-kpi-note">for review</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Review queue</span><span class="hv-kpi-value">6</span><span class="hv-kpi-note">awaiting QA</span></div>
+                        </div>
+                        <div class="hv-panels">
+                          <div class="hv-panel">
+                            <p class="hv-panel-title">Inspection feed <span>Line 2</span></p>
+                            <div class="hv-cells"><i></i><i></i><i></i><i></i><i class="is-flag"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-flag"></i><i></i><i></i><i></i><i></i></div>
+                          </div>
+                          <div class="hv-panel hv-panel--list">
+                            <p class="hv-panel-title">Flagged items</p>
+                            <ul class="hv-acts">
+                              <li><i></i><span>Surface scratch, part 0412</span><em>2m</em></li>
+                              <li><i></i><span>Label misaligned</span><em>7m</em></li>
+                              <li><i></i><span>Missing fastener</span><em>15m</em></li>
+                              <li><i></i><span>Colour mismatch</span><em>28m</em></li>
+                            </ul>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="hv-layer hv-layer--float" aria-hidden="true">
-              <div class="hv-float">
-                <div class="hv-status">
-                  <p class="hv-status-title">Delivery status</p>
-                  <span class="hv-donut"><span>75%</span></span>
-                  <p class="hv-status-state"><i class="hv-pulse"></i>On track</p>
-                  <p class="hv-status-meta">5 of 8 milestones</p>
+          </div>
+          <div class="cap-card" data-pos="center" role="group" aria-roledescription="slide" aria-label="Operations Hub, 2 of 3" tabindex="-1"
+               data-title="Operations Hub" data-desc="Workflows, tasks and delivery tracking in one connected view">
+            <button type="button" class="cap-select" aria-label="Show Operations Hub" hidden></button>
+              <div class="hero-visual hv-intro" data-hv>
+                <div class="hv-layer hv-layer--main">
+                  <div class="hv-dash">
+                    <div class="hv-side" aria-hidden="true">
+                      <span class="hv-brand"><img src="images/brand/one-team-mark-96.png" alt="" width="96" height="94" decoding="async"></span>
+                      <span class="hv-nav is-on"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span>
+                    </div>
+                    <div class="hv-main">
+                      <div class="hv-head" aria-hidden="true">
+                        <p class="hv-title">Operations hub</p>
+                        <span class="hv-badge">Sample data</span>
+                      </div>
+                      <div class="hv-tabs is-pending" role="group" aria-label="Sample dashboard views">
+                        <button type="button" class="hv-tab" data-view="overview" aria-pressed="true">Overview</button>
+                        <button type="button" class="hv-tab" data-view="operations" aria-pressed="false">Operations</button>
+                        <button type="button" class="hv-tab" data-view="projects" aria-pressed="false">Projects</button>
+                      </div>
+                      <div class="hv-views" aria-hidden="true">
+                        <!-- Overview: line chart -->
+                        <div class="hv-view is-active" data-view="overview">
+                          <div class="hv-kpis">
+                            <div class="hv-kpi"><span class="hv-kpi-label">Active workflows</span><span class="hv-kpi-value">18</span><span class="hv-kpi-note">+3 this week</span></div>
+                            <div class="hv-kpi"><span class="hv-kpi-label">Open tasks</span><span class="hv-kpi-value">42</span><span class="hv-kpi-note">6 due today</span></div>
+                            <div class="hv-kpi"><span class="hv-kpi-label">Connected systems</span><span class="hv-kpi-value">6</span><span class="hv-kpi-note">ERP · CRM · Web</span></div>
+                          </div>
+                          <div class="hv-panels">
+                            <div class="hv-panel">
+                              <p class="hv-panel-title">Workflow throughput <span>30 days</span></p>
+                              <svg class="hv-chart" viewBox="0 0 240 90" preserveAspectRatio="none">
+                                <path class="hv-grid" d="M0,22.5 H240 M0,45 H240 M0,67.5 H240"/>
+                                <path class="hv-area" d="M0,70 C20,64 32,66 48,56 S78,50 96,46 S128,52 144,38 S176,30 192,32 S222,18 240,12 L240,90 L0,90 Z"/>
+                                <path class="hv-line" pathLength="1" d="M0,70 C20,64 32,66 48,56 S78,50 96,46 S128,52 144,38 S176,30 192,32 S222,18 240,12"/>
+                              </svg>
+                            </div>
+                            <div class="hv-panel hv-panel--list">
+                              <p class="hv-panel-title">Recent activity</p>
+                              <ul class="hv-acts">
+                                <li><i></i><span>Invoice synced to ERP</span><em>2m</em></li>
+                                <li><i></i><span>Order routed to warehouse</span><em>9m</em></li>
+                                <li><i></i><span>Field report submitted</span><em>18m</em></li>
+                                <li><i></i><span>Inventory updated</span><em>32m</em></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Operations: bar chart -->
+                        <div class="hv-view" data-view="operations">
+                          <div class="hv-kpis">
+                            <div class="hv-kpi"><span class="hv-kpi-label">Orders in queue</span><span class="hv-kpi-value">37</span><span class="hv-kpi-note">12 ready to ship</span></div>
+                            <div class="hv-kpi"><span class="hv-kpi-label">Avg. response</span><span class="hv-kpi-value">2.4h</span><span class="hv-kpi-note">field service</span></div>
+                            <div class="hv-kpi"><span class="hv-kpi-label">Automations</span><span class="hv-kpi-value">12</span><span class="hv-kpi-note">running now</span></div>
+                          </div>
+                          <div class="hv-panels">
+                            <div class="hv-panel">
+                              <p class="hv-panel-title">Orders by day <span>This week</span></p>
+                              <div class="hv-bars">
+                                <span style="--h: 46%"><b></b><i>Mon</i></span>
+                                <span style="--h: 62%"><b></b><i>Tue</i></span>
+                                <span style="--h: 54%"><b></b><i>Wed</i></span>
+                                <span style="--h: 78%"><b></b><i>Thu</i></span>
+                                <span style="--h: 70%"><b></b><i>Fri</i></span>
+                                <span style="--h: 34%"><b></b><i>Sat</i></span>
+                                <span style="--h: 24%"><b></b><i>Sun</i></span>
+                              </div>
+                            </div>
+                            <div class="hv-panel hv-panel--list">
+                              <p class="hv-panel-title">Live operations</p>
+                              <ul class="hv-acts">
+                                <li><i></i><span>Route planned, 6 stops</span><em>now</em></li>
+                                <li><i></i><span>Technician checked in</span><em>4m</em></li>
+                                <li><i></i><span>Low-stock alert cleared</span><em>11m</em></li>
+                                <li><i></i><span>Quote approved on iPad</span><em>25m</em></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Projects: progress bars -->
+                        <div class="hv-view" data-view="projects">
+                          <div class="hv-kpis">
+                            <div class="hv-kpi"><span class="hv-kpi-label">Current sprint</span><span class="hv-kpi-value">14</span><span class="hv-kpi-note">week 2 of 2</span></div>
+                            <div class="hv-kpi"><span class="hv-kpi-label">Stories done</span><span class="hv-kpi-value">23/30</span><span class="hv-kpi-note">this sprint</span></div>
+                            <div class="hv-kpi"><span class="hv-kpi-label">Next demo</span><span class="hv-kpi-value">Thu</span><span class="hv-kpi-note">weekly review</span></div>
+                          </div>
+                          <div class="hv-panels">
+                            <div class="hv-panel">
+                              <p class="hv-panel-title">Release progress <span>v2.4</span></p>
+                              <ul class="hv-progress">
+                                <li style="--p: 1"><span>Discovery</span><b><i></i></b></li>
+                                <li style="--p: 1"><span>Design</span><b><i></i></b></li>
+                                <li style="--p: .72"><span>Build</span><b><i></i></b></li>
+                                <li style="--p: .25"><span>QA</span><b><i></i></b></li>
+                              </ul>
+                            </div>
+                            <div class="hv-panel hv-panel--list">
+                              <p class="hv-panel-title">Sprint updates</p>
+                              <ul class="hv-acts">
+                                <li><i></i><span>Staging build deployed</span><em>1h</em></li>
+                                <li><i></i><span>Design review approved</span><em>3h</em></li>
+                                <li><i></i><span>Demo booked for Thursday</span><em>5h</em></li>
+                                <li><i></i><span>Test plan updated</span><em>1d</em></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div class="cap-card" data-pos="right" role="group" aria-roledescription="slide" aria-label="Cloud Infrastructure &amp; DevOps, 3 of 3" tabindex="-1"
+               data-title="Cloud Infrastructure &amp; DevOps" data-desc="Deployment automation, monitoring and operational controls" data-href="https://www.oneteam.us/technologies/cloud-devops/" data-link="Explore Cloud Infrastructure &amp; DevOps">
+            <button type="button" class="cap-select" aria-label="Show Cloud Infrastructure &amp; DevOps" hidden></button>
+            <div class="hero-visual hv-intro" data-hv inert>
+              <div class="hv-layer hv-layer--main">
+                <div class="hv-dash">
+                  <div class="hv-side" aria-hidden="true">
+                <span class="hv-brand"><img src="images/brand/one-team-mark-96.png" alt="" width="96" height="94" decoding="async"></span>
+                <span class="hv-nav is-on"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span><span class="hv-nav"></span>
+              </div>
+                  <div class="hv-main">
+                    <div class="hv-head" aria-hidden="true">
+                      <p class="hv-title">Cloud operations</p>
+                      <span class="hv-badge">Sample data</span>
+                    </div>
+                    <div class="hv-tabs is-pending" role="group" aria-label="Sample cloud views">
+                    <button type="button" class="hv-tab" data-view="pipeline" aria-pressed="true">Pipeline</button>
+                    <button type="button" class="hv-tab" data-view="health" aria-pressed="false">Health</button>
+                    <button type="button" class="hv-tab" data-view="envs" aria-pressed="false">Environments</button>
+                    </div>
+                    <div class="hv-views" aria-hidden="true">
+                      <div class="hv-view is-active" data-view="pipeline">
+                        <div class="hv-kpis">
+                          <div class="hv-kpi"><span class="hv-kpi-label">Deployments</span><span class="hv-kpi-value">14</span><span class="hv-kpi-note">this week</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Build time</span><span class="hv-kpi-value">6m</span><span class="hv-kpi-note">average</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Open changes</span><span class="hv-kpi-value">3</span><span class="hv-kpi-note">in review</span></div>
+                        </div>
+                        <div class="hv-panels">
+                          <div class="hv-panel">
+                            <p class="hv-panel-title">Release pipeline <span>v3.2</span></p>
+                            <ul class="hv-steps">
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>Build</span><em>Passed</em></li>
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>Tests</span><em>Passed</em></li>
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>Staging</span><em>Deployed</em></li>
+                              <li data-state="wait"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4.6V8l2.2 1.4"/></svg></i><span>Production</span><em>Awaiting approval</em></li>
+                            </ul>
+                          </div>
+                          <div class="hv-panel hv-panel--list">
+                            <p class="hv-panel-title">Recent deploys</p>
+                            <ul class="hv-acts">
+                              <li><i></i><span>API v3.2 to staging</span><em>12m</em></li>
+                              <li><i></i><span>Web app hotfix</span><em>2h</em></li>
+                              <li><i></i><span>Worker scaled to 4</span><em>5h</em></li>
+                              <li><i></i><span>Config update</span><em>1d</em></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="hv-view" data-view="health">
+                        <div class="hv-kpis">
+                          <div class="hv-kpi"><span class="hv-kpi-label">Services</span><span class="hv-kpi-value">9</span><span class="hv-kpi-note">monitored</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Healthy</span><span class="hv-kpi-value">8</span><span class="hv-kpi-note">all checks pass</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Alerts</span><span class="hv-kpi-value">1</span><span class="hv-kpi-note">auto-scaling</span></div>
+                        </div>
+                        <div class="hv-panels">
+                          <div class="hv-panel">
+                            <p class="hv-panel-title">Response time <span>24 hours</span></p>
+                            <svg class="hv-chart" viewBox="0 0 240 90" preserveAspectRatio="none">
+                              <path class="hv-grid" d="M0,22.5 H240 M0,45 H240 M0,67.5 H240"/>
+                              <path class="hv-area" d="M0,58 C16,54 28,62 42,56 S66,48 82,52 S108,60 124,50 S150,40 166,46 S196,52 212,42 S232,38 240,40 L240,90 L0,90 Z"/>
+                              <path class="hv-line" pathLength="1" d="M0,58 C16,54 28,62 42,56 S66,48 82,52 S108,60 124,50 S150,40 166,46 S196,52 212,42 S232,38 240,40"/>
+                            </svg>
+                          </div>
+                          <div class="hv-panel hv-panel--list">
+                            <p class="hv-panel-title">Service health</p>
+                            <ul class="hv-steps">
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>API gateway</span><em>Healthy</em></li>
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>Auth service</span><em>Healthy</em></li>
+                              <li data-state="warn"><i><svg viewBox="0 0 16 16"><path d="M8 1.8 15 14H1z"/><path d="M8 6.2v3.6M8 11.6v.2"/></svg></i><span>Job queue</span><em>Scaling</em></li>
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>Database</span><em>Healthy</em></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="hv-view" data-view="envs">
+                        <div class="hv-kpis">
+                          <div class="hv-kpi"><span class="hv-kpi-label">Environments</span><span class="hv-kpi-value">3</span><span class="hv-kpi-note">dev · staging · prod</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Regions</span><span class="hv-kpi-value">2</span><span class="hv-kpi-note">primary + backup</span></div>
+                          <div class="hv-kpi"><span class="hv-kpi-label">Backups</span><span class="hv-kpi-value">Daily</span><span class="hv-kpi-note">automated</span></div>
+                        </div>
+                        <div class="hv-panels">
+                          <div class="hv-panel">
+                            <p class="hv-panel-title">Environments</p>
+                            <ul class="hv-steps">
+                              <li data-state="ok"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.2"/></svg></i><span>Production · v3.1</span><em>Live</em></li>
+                              <li data-state="wait"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4.6V8l2.2 1.4"/></svg></i><span>Staging · v3.2</span><em>Testing</em></li>
+                              <li data-state="wait"><i><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M8 4.6V8l2.2 1.4"/></svg></i><span>Development · v3.3</span><em>Building</em></li>
+                            </ul>
+                          </div>
+                          <div class="hv-panel hv-panel--list">
+                            <p class="hv-panel-title">Change log</p>
+                            <ul class="hv-acts">
+                              <li><i></i><span>Release notes published</span><em>1h</em></li>
+                              <li><i></i><span>Staging data refreshed</span><em>4h</em></li>
+                              <li><i></i><span>Access policy updated</span><em>1d</em></li>
+                              <li><i></i><span>Backup restore tested</span><em>3d</em></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+            </div>
+            <div class="cap-controls" hidden>
+              <p class="cap-caption"><span class="cap-name">Operations Hub</span> <span class="cap-desc">Workflows, tasks and delivery tracking in one connected view</span> <a class="cap-link" href="#" hidden></a></p>
+              <div class="cap-nav">
+                <button type="button" class="cap-arrow" data-cap-prev aria-label="Previous capability"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <div class="cap-dots"></div>
+                <button type="button" class="cap-arrow" data-cap-next aria-label="Next capability"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <p class="visually-hidden" aria-live="polite" data-cap-live></p>
           </div>
         </div>
       </div>
