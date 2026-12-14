@@ -195,10 +195,11 @@
 /* Controls: caption, previous / next, and position dots */
 .cap-controls { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: clamp(20px, 3vw, 32px); }
 .cap-caption {
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; /* name, description, link: always three lines */
   margin: 0; max-width: 64ch; text-align: center; font-size: .9375rem; line-height: 1.5; color: var(--text-muted-on-dark);
 }
 .cap-name { font-size: 1.0625rem; font-weight: 600; color: var(--brand-white); }
+.cap-link { margin-top: 4px; }
 .cap-link {
   font-weight: 600; color: var(--brand-green); text-decoration: underline; text-decoration-color: rgba(79, 205, 58, .45);
   text-underline-offset: 4px; transition: color .15s ease, text-decoration-color .15s ease;
