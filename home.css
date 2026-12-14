@@ -40,6 +40,48 @@
 .hero--showcase .btn-group { justify-content: center; gap: 14px; }
 .hero--showcase .hero-proof { justify-content: center; gap: 10px 36px; margin-top: clamp(20px, 2.4vw, 32px); }
 
+/* Light interactive field behind the intro (sits under the dark stage, which covers its lower part):
+   a steel grid that is quieter behind the text, a slow green/steel wash moving across, and a forest-green
+   grid revealed by the desktop spotlight. */
+.hero-bg.hero-bg--light { --sx: 50%; --sy: 30%; --so: 0; z-index: 0; } /* under the dark stage and the content */
+.hbl-wash, .hbl-grid { position: absolute; inset: 0; }
+.hbl-wash::before, .hbl-wash::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
+.hbl-wash::before { /* soft green, travelling left to right */
+  left: 0; top: -35%; width: 52%; aspect-ratio: 1; max-width: 820px;
+  background: radial-gradient(closest-side, rgba(79, 205, 58, .16), rgba(79, 205, 58, .06) 55%, transparent);
+  animation: hs-sweep-a 30s ease-in-out infinite alternate;
+}
+.hbl-wash::after { /* cool steel, travelling right to left */
+  right: 0; top: -10%; width: 46%; aspect-ratio: 1; max-width: 720px;
+  background: radial-gradient(closest-side, rgba(70, 98, 109, .14), rgba(70, 98, 109, .05) 55%, transparent);
+  animation: hs-sweep-b 36s ease-in-out infinite alternate;
+}
+.hbl-grid {
+  background-image:
+    linear-gradient(to right, rgba(70, 98, 109, .11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(70, 98, 109, .11) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  /* full strength at the edges, softer behind the centred text */
+  -webkit-mask-image: radial-gradient(ellipse 46% 42% at 50% 34%, rgba(0, 0, 0, .45), #000 100%);
+  mask-image: radial-gradient(ellipse 46% 42% at 50% 34%, rgba(0, 0, 0, .45), #000 100%);
+}
+.hbl-grid:not(.hbl-grid--lit)::after { /* brighter crossings toward the sides */
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(circle at .5px .5px, rgba(70, 98, 109, .42) 1.4px, transparent 2.1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 26%, transparent 74%, #000);
+  mask-image: linear-gradient(90deg, #000, transparent 26%, transparent 74%, #000);
+}
+.hbl-grid--lit {
+  background-image:
+    linear-gradient(to right, rgba(3, 115, 5, .32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 115, 5, .32) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(300px circle at var(--sx) var(--sy), #000, rgba(0, 0, 0, .4) 45%, transparent 75%);
+  mask-image: radial-gradient(300px circle at var(--sx) var(--sy), #000, rgba(0, 0, 0, .4) 45%, transparent 75%);
+  opacity: var(--so); transition: opacity .45s ease;
+}
+.hero--showcase > .container.hero-intro { position: relative; z-index: 1; }
+
 /* The stage: navy with a gentle arched top, slate lifting toward the outer edges */
 .hero-showcase {
   position: relative; overflow: hidden;
@@ -227,7 +269,7 @@
 /* Tablet: shallower angle, narrower previews of the neighbours */
 @media (max-width: 1023px) {
   .cap-stage { --card-w: 66%; --offset: 46%; --side-scale: .8; --side-rot: 8deg; }
-  .hb-grid--lit, .hb-node[data-path="base"] { display: none; }
+  .hb-grid--lit, .hbl-grid--lit, .hb-node[data-path="base"] { display: none; }
   .hb-node--breathe { animation: hb-fade .6s ease-out .3s both; }
 }
 /* Phone: one card at a time, no perspective; neighbours slide out of view */
@@ -244,7 +286,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg, .hb-glow, .hb-path, .hb-node, .hb-node--breathe, .hero-showcase::before, .hero-showcase::after { animation: none; }
+  .hero-bg, .hb-glow, .hb-path, .hb-node, .hb-node--breathe, .hero-showcase::before, .hero-showcase::after,
+  .hbl-wash::before, .hbl-wash::after { animation: none; }
+  .hbl-grid--lit { display: none; }
   .hb-grid--lit { display: none; }
   .cap-stage { --side-rot: 0deg; --dur: .01s; }
 }

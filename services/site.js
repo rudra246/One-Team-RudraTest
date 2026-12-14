@@ -341,13 +341,17 @@
 
 /* Hero background (homepage and the dark section heroes): a damped spotlight that follows the
    mouse and reveals the green grid, and nodes that brighten as it comes near (their path
-   neighbours answer a beat later). Styles: home.css (light) and services.css (.hero-bg--dark).
+   neighbours answer a beat later). Styles: home.css (homepage light and dark fields) and services.css (.hero-bg--dark).
    Desktop with a fine pointer only; nothing runs while the pointer is outside the hero, the hero
    is off screen, the tab is hidden, or reduced motion is requested. The background is complete
    without this script. */
 (function () {
-  var bg = document.querySelector('.hero-bg');
-  var hero = bg && bg.closest('.hero');
+  // Every interactive background on the page runs independently (the homepage hero has two: the light
+  // field behind the intro and the dark field behind the carousel)
+  Array.prototype.forEach.call(document.querySelectorAll('.hero-bg'), setup);
+
+  function setup(bg) {
+  var hero = bg.closest('.hero');
   if (!hero) return;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -421,5 +425,6 @@
       visible = entries[0].isIntersecting;
       if (!visible) { inside = false; }
     }).observe(hero);
+  }
   }
 })();
