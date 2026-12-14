@@ -26,6 +26,7 @@
 .tech-map {
   position: relative; padding: clamp(20px, 2.4vw, 28px);
   background: linear-gradient(180deg, rgba(38, 55, 70, .72), rgba(38, 55, 70, .45));
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); /* soft frosting over the grid and gradient; opacity unchanged */
   border: 1px solid var(--line-dark); border-radius: 20px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
 }
