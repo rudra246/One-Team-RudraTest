@@ -13,12 +13,32 @@
    carousel of interactive sample interfaces. The stage carries the decorative "connected operations" field
    (grid, workflow paths, nodes); services/site.js adds the desktop spotlight (--sx/--sy/--so, --n/--p). */
 .page-home .hero--light::before { display: none; }
-.hero--showcase { padding: clamp(32px, 4vw, 56px) 0 0; border-bottom: 0; text-align: center; }
+/* Intro: a wide, generously spaced centred block. The headline runs across most of the container in two
+   balanced lines, the descriptor sits as a clear second tier, and the paragraph uses a wide measure so it
+   reads in two lines on desktop instead of a narrow three-line column. */
+.hero--showcase { padding: clamp(40px, 5.5vw, 88px) 0 0; border-bottom: 0; text-align: center; }
 .hero-intro { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.hero.hero--showcase h1 { max-width: 14em; margin-inline: auto; }
-.hero--showcase .hero-copy { max-width: 62ch; margin: 14px auto 28px; }
-.hero--showcase .btn-group { justify-content: center; }
-.hero--showcase .hero-proof { justify-content: center; margin-top: 18px; }
+.hero.hero--showcase h1 {
+  max-width: none; margin-inline: auto;
+  font-size: clamp(2.375rem, 4.6vw, 3.75rem); line-height: 1.06; letter-spacing: -.035em;
+  text-wrap: balance;
+}
+/* Tablet and up: the headline holds one line; its size follows the viewport so it always fits the container */
+@media (min-width: 768px) {
+  .hero.hero--showcase h1 { white-space: nowrap; }
+}
+.hero--light.hero--showcase .hero-sub {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.3; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.hero--light.hero--showcase .hero-copy {
+  max-width: 60rem; margin: clamp(14px, 1.6vw, 22px) auto clamp(28px, 3.2vw, 44px);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.65;
+  text-wrap: balance;
+}
+.hero--showcase .btn-group { justify-content: center; gap: 14px; }
+.hero--showcase .hero-proof { justify-content: center; gap: 10px 36px; margin-top: clamp(20px, 2.4vw, 32px); }
 
 /* The stage: navy with a gentle arched top, slate lifting toward the outer edges */
 .hero-showcase {
@@ -214,7 +234,8 @@
   .hero--showcase { text-align: left; }
   .hero-intro { align-items: stretch; }
   .hero.hero--showcase h1 { margin-inline: 0; }
-  .hero--showcase .hero-copy { margin-inline: 0; }
+  .hero--light.hero--showcase .hero-copy { margin-inline: 0; text-wrap: pretty; }
+  .hero.hero--showcase h1, .hero--light.hero--showcase .hero-sub { text-wrap: pretty; }
   .hero--showcase .hero-proof { justify-content: flex-start; }
   .cap-stage { --card-w: 100%; --offset: 112%; --side-scale: .92; --side-rot: 0deg; }
   .cap-card:is([data-pos="left"], [data-pos="right"]) { opacity: 0; visibility: hidden; transition: transform var(--dur) var(--ease), opacity .3s ease, visibility 0s linear var(--dur); }
