@@ -10,7 +10,7 @@
 
 /* ---------- 1. Hero background: interactive "connected operations" field ----------
    Decorative layer behind the hero content (.hero-columns is z-index 1). Fully composed with
-   CSS/SVG alone; home.js only adds the desktop spotlight (--sx/--sy/--so) and node response (--n/--p). */
+   CSS/SVG alone; services/site.js only adds the desktop spotlight (--sx/--sy/--so) and node response (--n/--p). */
 .page-home .hero--light::before { display: none; } /* replaced by .hb-glow below */
 .hero-bg {
   --sx: 70%; --sy: 45%; --so: 0;
@@ -73,7 +73,7 @@
 @keyframes hb-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-2.5%, 2%, 0); } }
 @keyframes hb-breathe { from { fill: var(--brand-white); } to { fill: #DDF3D7; } }
 
-/* Tablet and phone: simpler, static field (pointer effects are desktop-only in home.js) */
+/* Tablet and phone: simpler, static field (pointer effects are desktop-only in site.js) */
 @media (max-width: 1023px) {
   .hb-path--quiet, .hb-node[data-path="low"], .hb-grid--lit { display: none; }
   .hb-glow { background: radial-gradient(ellipse 60% 30% at 60% 78%, rgba(79, 205, 58, .09), transparent 72%); animation: hb-fade .7s ease-out both; }

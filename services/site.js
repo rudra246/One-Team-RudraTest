@@ -338,3 +338,88 @@
     });
   });
 })();
+
+/* Hero background (homepage and the dark section heroes): a damped spotlight that follows the
+   mouse and reveals the green grid, and nodes that brighten as it comes near (their path
+   neighbours answer a beat later). Styles: home.css (light) and services.css (.hero-bg--dark).
+   Desktop with a fine pointer only; nothing runs while the pointer is outside the hero, the hero
+   is off screen, the tab is hidden, or reduced motion is requested. The background is complete
+   without this script. */
+(function () {
+  var bg = document.querySelector('.hero-bg');
+  var hero = bg && bg.closest('.hero');
+  if (!hero) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var nodes = Array.prototype.map.call(bg.querySelectorAll('.hb-node'), function (el) {
+    return { el: el, path: el.getAttribute('data-path'), cur: 0, x: 0, y: 0 };
+  });
+  var paths = {};
+  Array.prototype.forEach.call(bg.querySelectorAll('.hb-path'), function (el) { paths[el.getAttribute('data-path')] = el; });
+
+  var box = null, inside = false, visible = true, raf = null;
+  var target = { x: 0, y: 0 }, spot = { x: 0, y: 0 }, glow = 0;
+
+  function measure() {
+    box = bg.getBoundingClientRect();
+    nodes.forEach(function (n) {
+      var r = n.el.getBoundingClientRect();
+      n.x = r.left + r.width / 2 - box.left;
+      n.y = r.top + r.height / 2 - box.top;
+    });
+  }
+  function active() { return fine.matches && !reduce.matches && visible && !document.hidden; }
+
+  function frame() {
+    raf = null;
+    var moving = false;
+    // Damped spotlight position and strength
+    spot.x += (target.x - spot.x) * 0.12;
+    spot.y += (target.y - spot.y) * 0.12;
+    glow += ((inside ? 1 : 0) - glow) * 0.08;
+    if (Math.abs(target.x - spot.x) > 0.5 || Math.abs(target.y - spot.y) > 0.5 || Math.abs((inside ? 1 : 0) - glow) > 0.01) moving = true;
+    bg.style.setProperty('--sx', spot.x.toFixed(1) + 'px');
+    bg.style.setProperty('--sy', spot.y.toFixed(1) + 'px');
+    bg.style.setProperty('--so', glow.toFixed(3));
+
+    // Node proximity (within ~200px), then a delayed echo along the same path
+    var pathMax = {};
+    nodes.forEach(function (n) {
+      var d = Math.hypot(n.x - spot.x, n.y - spot.y);
+      n.goal = inside ? Math.max(0, 1 - d / 200) : 0;
+    });
+    nodes.forEach(function (n) {
+      var echo = 0;
+      nodes.forEach(function (m) { if (m !== n && m.path === n.path) echo = Math.max(echo, m.cur * 0.45); });
+      var goal = Math.max(n.goal, echo);
+      var rate = goal > n.cur ? (n.goal >= echo ? 0.14 : 0.05) : 0.06; // neighbours respond more slowly
+      n.cur += (goal - n.cur) * rate;
+      if (Math.abs(goal - n.cur) > 0.005) moving = true;
+      n.el.style.setProperty('--n', n.cur.toFixed(3));
+      pathMax[n.path] = Math.max(pathMax[n.path] || 0, n.cur);
+    });
+    Object.keys(paths).forEach(function (k) { paths[k].style.setProperty('--p', ((pathMax[k] || 0) * 0.8).toFixed(3)); });
+
+    if (moving && active()) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && active()) raf = requestAnimationFrame(frame); }
+
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || !active()) return;
+    if (!box) measure();
+    target.x = e.clientX - box.left;
+    target.y = e.clientY - box.top;
+    if (!inside) { inside = true; if (glow < 0.01) { spot.x = target.x; spot.y = target.y; } }
+    kick();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', function () { inside = false; kick(); });
+
+  window.addEventListener('resize', function () { box = null; }, { passive: true });
+  window.addEventListener('scroll', function () { box = null; }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (!visible) { inside = false; }
+    }).observe(hero);
+  }
+})();
